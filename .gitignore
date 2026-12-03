@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+.ipynb_checkpoints/
+.jupyter/
+
+data/raw/
+data/*.duckdb
+data/*.duckdb.wal
+data/*.building.duckdb
+data/export/

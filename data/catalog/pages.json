@@ -1,0 +1,23 @@
+[
+  {
+    "lang": "hy",
+    "url": "https://src.am/am/customStatisticsPage?id=128",
+    "fetched_at": "2026-12-03T10:50:18.548065+00:00",
+    "sha256": "f8dc6498cb7bd089ea8b0f3a51065a14c4a5f7d060917d627c707be4ee8ece4f",
+    "raw_file": "data/raw/pages/hy.html"
+  },
+  {
+    "lang": "ru",
+    "url": "https://src.am/ru/customStatisticsPage?id=128",
+    "fetched_at": "2026-12-03T10:50:19.249817+00:00",
+    "sha256": "eca3d1b8c8f3c41050a00726e61055970252c191115ffc126590f3ae880dbce6",
+    "raw_file": "data/raw/pages/ru.html"
+  },
+  {
+    "lang": "en",
+    "url": "https://src.am/en/customStatisticsPage?id=128",
+    "fetched_at": "2026-12-03T10:50:20.146032+00:00",
+    "sha256": "968d6b0b2807f8f07870c906a50371f65b977afbd0bd6bb0b064fc78726b4c10",
+    "raw_file": "data/raw/pages/en.html"
+  }
+]

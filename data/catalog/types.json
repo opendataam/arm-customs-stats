@@ -1,0 +1,135 @@
+[
+  {
+    "id": 9,
+    "sequence": 1,
+    "title_am": "Մեթոդաբանական պարզաբանումներ",
+    "title_ru": "Методологические пояснения",
+    "title_en": "Methodological clarifications",
+    "created_at": "2022-11-24T12:13:09.000000Z",
+    "updated_at": "2022-11-24T12:13:09.000000Z"
+  },
+  {
+    "id": 1,
+    "sequence": 2,
+    "title_am": "ՀՀ արտաքին առևտուր ըստ ապրանքների",
+    "title_ru": "Внешняя торговля РА по товарам",
+    "title_en": "RA Foreign Trade by Products",
+    "created_at": "2022-11-24T12:13:09.000000Z",
+    "updated_at": "2022-11-24T12:13:09.000000Z"
+  },
+  {
+    "id": 2,
+    "sequence": 3,
+    "title_am": "ՀՀ արտաքին առևտուր ըստ երկրների",
+    "title_ru": "Внешняя торговля РА по странам",
+    "title_en": "RA Foreign Trade by Countries",
+    "created_at": "2022-11-24T12:13:09.000000Z",
+    "updated_at": "2022-11-24T12:13:09.000000Z"
+  },
+  {
+    "id": 3,
+    "sequence": 4,
+    "title_am": "ՀՀ արտաքին առևտուր ըստ տրանսպորտի տեսակների",
+    "title_ru": "Внешняя торговля РА по видам транспорта",
+    "title_en": "RA Foreign Trade by Types of Transport",
+    "created_at": "2022-11-24T12:13:09.000000Z",
+    "updated_at": "2022-11-24T12:13:09.000000Z"
+  },
+  {
+    "id": 4,
+    "sequence": 5,
+    "title_am": "Արտահանում",
+    "title_ru": "Статистика експорта",
+    "title_en": "Export Statistics",
+    "created_at": "2022-11-24T12:13:09.000000Z",
+    "updated_at": "2022-11-24T12:13:09.000000Z"
+  },
+  {
+    "id": 5,
+    "sequence": 6,
+    "title_am": "Ներմուծում",
+    "title_ru": "Статистика импорта",
+    "title_en": "Import Statistics",
+    "created_at": "2022-11-24T12:13:09.000000Z",
+    "updated_at": "2022-11-24T12:13:09.000000Z"
+  },
+  {
+    "id": 13,
+    "sequence": 7,
+    "title_am": "Ռազմավարական նշանակություն ունեցող կամ զգայուն ապրանքների արտահանման և ներմուծման վիճակագրություն",
+    "title_ru": "Статистика экспорта и импорта стратегически важных или чувствительных товаров\r\n",
+    "title_en": "Export and import statistics of strategically important or sensitive goods\r\n",
+    "created_at": "2024-08-01T18:58:01.000000Z",
+    "updated_at": "2024-08-01T18:58:05.000000Z"
+  },
+  {
+    "id": 99,
+    "sequence": 8,
+    "title_am": "Մաքսային վիճակագրության արխիվ",
+    "title_ru": "Архив таможенной статистик",
+    "title_en": "Archive of customs statistics",
+    "created_at": "2024-11-20T17:15:48.000000Z",
+    "updated_at": "2024-11-20T17:15:52.000000Z"
+  },
+  {
+    "id": 11,
+    "sequence": 9,
+    "title_am": "Ապրանքների զննման դեպքերի թվի տեսակարար կշիռը ընդհանուր դեպքերի մեջ",
+    "title_ru": "Доля случаев проверки продукции в общем числе случаев",
+    "title_en": "Proportion of product inspection cases in total cases",
+    "created_at": "2022-11-24T12:13:09.000000Z",
+    "updated_at": "2022-11-24T12:13:09.000000Z"
+  },
+  {
+    "id": 6,
+    "sequence": 10,
+    "title_am": "Մաքսային արժեքի որոշման մեթոդների վիճակագրական տվյալներ",
+    "title_ru": "Статистические данные методов определения таможенной стоимости",
+    "title_en": "Statistical data on methods of determining customs value",
+    "created_at": "2022-11-24T12:13:09.000000Z",
+    "updated_at": "2022-11-24T12:13:09.000000Z"
+  },
+  {
+    "id": 7,
+    "sequence": 11,
+    "title_am": "Հաշվետվություն ՀՀ ներմուծված որոշ ապրանքների վերաբերյալ",
+    "title_ru": "Отчетность о некоторых товарах, ввезенных в РА",
+    "title_en": "Report on some goods imported to RA",
+    "created_at": "2022-11-24T12:13:09.000000Z",
+    "updated_at": "2022-11-24T12:13:09.000000Z"
+  },
+  {
+    "id": 12,
+    "sequence": 12,
+    "title_am": "ԱՏԳ ընթացքում առանձին գործողությունների ծախսատարության, փաստաթղթերի քանակի և ժամանակատարության միջինացված ցուցանիշների վերաբերյալ",
+    "title_ru": "По усредненным показателям стоимости, количества документов и временных затрат на отдельные действия при проведении ОВОС",
+    "title_en": "Regarding the averaged indicators of cost, number of documents and time consumption of individual actions during the EIA",
+    "created_at": "2022-11-24T12:13:09.000000Z",
+    "updated_at": "2022-11-24T12:13:09.000000Z"
+  },
+  {
+    "id": 8,
+    "sequence": 13,
+    "title_am": "Հաշվետվություն 3-րդ երկրներից ՀՀ ներմուծված էլեկտրաշարժիչով որոշ տրանսպորտային միջոցների վերաբերյալ",
+    "title_ru": "Отчет о некоторых транспортных средствах с электродвигателем, импортированных из третьих стран в РА",
+    "title_en": "Report on some vehicles with electric motor imported from 3rd countries to RA",
+    "created_at": "2022-11-24T12:13:09.000000Z",
+    "updated_at": "2022-11-24T12:13:09.000000Z"
+  },
+  {
+    "id": 101,
+    "sequence": 14,
+    "title_am": "ԵԱՏՄ ԱՏԳ ԱԱ 0103 92 ծածկագրին դասվող (բաց․ ԱՏԳ ԱԱ 0103 92 110 0 ծածկագրի) ՀՀ ներմուծված ընտանի տեսակների կենդանի խոզերի քանակի վերաբերյալ",
+    "title_ru": "О количестве ввезённых в РА домашних живых свиней, относящихся к коду ТН ВЭД ЕАЭС 0103 92 (за искл. кода 0103 92 110 0)",
+    "title_en": "Quantity of domesticated live pigs imported into Armenia (EAEU CN FEA code 0103 92, excl. 0103 92 110 0)"
+  },
+  {
+    "id": 10,
+    "sequence": 15,
+    "title_am": "Ներկայացվող մաքսային հայտարագրերի տեսակարար կշիռը ըստ հայտարարագրման եղանակի",
+    "title_ru": "Удельный вес поданных таможенных деклараций по способу декларирования",
+    "title_en": "The specific weight of submitted customs declarations according to the method of declaration",
+    "created_at": "2022-11-24T12:13:09.000000Z",
+    "updated_at": "2022-11-24T12:13:09.000000Z"
+  }
+]

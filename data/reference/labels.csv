@@ -1,0 +1,504 @@
+text_hy,text_ru,text_en
+Արտահանում,Экспорт,Export
+Ներմուծում,Импорт,Import
+Փոխադարձ առևտուր,Взаимная торговля,Mutual trade
+Արտաքին առևտուր,Внешняя торговля,Foreign trade
+Ընդամենը,Всего,Total
+ԸՆԴԱՄԵՆԸ,Всего,Total
+Ընդամենի,Итого,Total
+Գործարքի բնույթը,Характер сделки,Type of transaction
+ԵՐԿՐՆԵՐԻ ԽՄԲԵՐԸ,Группа стран,Country group
+Երկրների խմբեր,Группы стран,Country groups
+ԵՐԿՐԻ ԱՆՎԱՆՈՒՄԸ,Название страны,Country name
+Երկիր,Страна,Country
+ԱՏԳ,ТН ВЭД,CN FEA
+ԱՏԳ ԱԱ,ТН ВЭД ЕАЭС,EAEU CN FEA
+ԱՏԳ ԱԱ-ի կոդը,Код ТН ВЭД ЕАЭС,EAEU CN FEA code
+ԱՏԳ ԱԱ կոդ,Код ТН ВЭД ЕАЭС,EAEU CN FEA code
+ԱՏԳ ԱԱ-ի կոդ,Код ТН ВЭД ЕАЭС,EAEU CN FEA code
+Ապրանքի անվանումը,Наименование товара,Product name
+Ապրանքի անվանում,Наименование товара,Product name
+Ապրանքախմբերի անվանումը,Наименование товарной группы,Commodity group name
+Ապրանքախումբ,Товарная группа,Commodity group
+Խմբերի կոդը,Код группы,Group code
+Հ/հ,Н/н,No.
+չ/մ,Ед. изм.,Unit
+Չ/մ,Ед. изм.,Unit
+Քանակ,Количество,Quantity
+Մ.արժեք,Таможенная стоимость,Customs value
+Մ. արժեք,Таможенная стоимость,Customs value
+Մաքսային արժեք,Таможенная стоимость,Customs value
+Արժեք,Стоимость,Value
+մաքս.արժեք մլն.դրամ,"Таможенная стоимость, млн драмов",Customs value in million AMD
+Արտ.,Экспорт,Export
+Ներ.,Импорт,Import
+Տարի,Год,Year
+Ժամանակահատված,Период,Period
+Տ/Տ*,Вид транспорта,Mode of transport
+Տ/Տ,Вид транспорта,Mode of transport
+ԵՏՄ,ЕАЭС,EAEU
+ԵԱՏՄ,ЕАЭС,EAEU
+ԱՊՀ,СНГ,CIS
+ԵՄ,ЕС,EU
+ԱՍԻԱ,Азия,Asia
+ԱՄԵՐԻԿԱ,Америка,America
+ԵՎՐՈՊԱ,Европа,Europe
+ԱՖՐԻԿԱ,Африка,Africa
+ԱՎՍՏՐԱԼԻԱ,Австралия,Australia
+Աշխարհ,Мир,World
+1-ին մեթոդ,1-й метод,Method 1
+2-րդ մեթոդ,2-й метод,Method 2
+3-րդ մեթոդ,3-й метод,Method 3
+4-րդ մեթոդ,4-й метод,Method 4
+5-րդ մեթոդ,5-й метод,Method 5
+6-րդ մեթոդ,6-й метод,Method 6
+7-րդ մեթոդ,7-й метод,Method 7
+ԵՄ երկրներ,Страны ЕС,EU countries
+Այլ երկրներ,Другие страны,Other countries
+ԵՄ երկրներ (մլն. դրամ),Страны ЕС (млн драмов),EU countries (million AMD)
+Այլ երկրներ (մլն. դրամ),Другие страны (млн драмов),Other countries (million AMD)
+Ընդամենը (մլն. դրամ),Всего (млн драмов),Total (million AMD)
+ԵՄ երկրներ %,"Страны ЕС, %",EU countries (%)
+Այլ երկրներ %,"Другие страны, %",Other countries (%)
+Ընդամենը %,"Всего, %",Total (%)
+ներմուծողների քանակ,Количество импортёров,Number of importers
+գործ.գնի մեթոդ,Метод цены сделки,Transaction value method
+մեթոդի% ընդամ. մեջ,Доля метода в общем итоге,Method share of total
+գործ.գնի մեթոդի%,Доля метода цены сделки,Transaction value method share
+այլ մեթոդի%,Доля других методов,Other methods share
+տոննա,тонна,tonne
+հազ.տոննա,тыс. тонн,thousand tonnes
+հազ. տոննա,тыс. тонн,thousand tonnes
+կգ,кг,kg
+հատ,шт.,unit
+հազ.հատ,тыс. шт.,thousand units
+հազար ԱՄՆ դոլար,тысяча долларов США,thousand US dollars
+հազ. ԱՄՆ դոլար,тысяча долларов США,thousand US dollars
+մլն. ԱՄՆ դոլար,млн долларов США,million US dollars
+մլն. դրամ,млн драмов,million AMD
+%-ը,%,%
+%պը,%,%
+Ինքնահայտարարագրման միջոցով,Самостоятельное декларирование,Self-declaration
+Մաքսային միջնորդի միջոցով,Через таможенного представителя,Through a customs broker
+Զննման դեպքերի քանակ,Количество случаев проверки,Number of inspection cases
+Տեսակարար կշիռը ընդհանուրի մեջ,Доля в общем итоге,Share of total
+Տեսակարար կշիռ,Удельный вес,Share
+Տեղեկատվություն,Информация,Information
+Մակնիշ,Марка,Make
+Մոդել,Модель,Model
+Այլ մեթոդներ,Другие методы,Other methods
+Ընդհանուր ցուցանիշեր,Общие показатели,General indicators
+Ապրանքների անվանում,Наименование товара,Product name
+Քաշ,Вес,Weight
+Ծավալ,Объём,Volume
+երկրի կոդ,Код страны,Country code
+Երկրի կոդը,Код страны,Country code
+Երկրի անվանումը,Название страны,Country name
+Ռուսաստան,Россия,Russia
+Ռուսաստանի Դաշնություն,Российская Федерация,Russian Federation
+Միացյալ Նահանգներ,США,USA
+Ամերիկայի Միացյալ Նահանգներ,США,USA
+Իրան,Иран,Iran
+Իրանի Իսլամական Հանրապետություն,Иран,Iran
+Նիդեռլանդներ,Нидерланды,Netherlands
+Արաբական Միացյալ Էմիրաթներ,ОАЭ,UAE
+Միացյալ Արաբական Էմիրաթներ,ОАЭ,UAE
+ԱՄԷ,ОАЭ,UAE
+Թայվան,Тайвань,Taiwan
+"Թայվան, Չինաստանի նահանգ",Тайвань,Taiwan
+Կորեա,Республика Корея,Republic of Korea
+Հարավային Կորեա,Республика Корея,Republic of Korea
+Չեխիա,Чехия,Czechia
+Ղըրղզստան,Кыргызстан,Kyrgyzstan
+Ղրղզստան,Кыргызстан,Kyrgyzstan
+Բրազիլիա,Бразилия,Brazil
+Մալազիա,Малайзия,Malaysia
+Սիրիա,Сирия,Syria
+Մոլդովա,Молдова,Moldova
+Սիեռա Լեոնե,Сьерра-Леоне,Sierra Leone
+Մավրիկիա,Маврикий,Mauritius
+Լաոս,Лаос,Laos
+Դոմինիկյան Հանրապետություն,Доминиканская Республика,Dominican Republic
+Հարավ Աֆրիկյան Հանրապետություն,Южная Африка,South Africa
+Հարավաֆրիկյան Հանրապետություն,Южная Африка,South Africa
+ՆՀՀ Մակեդոնիա,Северная Македония,North Macedonia
+ԵՎՐՈՊԱԿԱՆ ՄԻՈՒԹՅՈՒՆ,Европейский союз,European Union
+զույգ,пара,pair
+հազ.զույգ,тыс. пар,thousand pairs
+քմ,кв. м,square metre
+քառ.մ.,кв. м,square metre
+Մ2,кв. м,square metre
+հազ.քմ,тыс. кв. м,thousand square metres
+խմ,куб. м,cubic metre
+լիտր,литр,litre
+հազ.լ,тыс. литров,thousand litres
+հզ.հատ,тыс. шт.,thousand units
+1000հատ,тыс. шт.,thousand units
+1000 հատ,тыс. шт.,thousand units
+մլն հատ,млн шт.,million units
+կմ,км,kilometre
+գ,грамм,gram
+կար,карат,carat
+լ.100%սպ.,литры 100% спирта,litres of pure alcohol
+Քանակը,Количество,Quantity
+Կազմակերպության անունը,Название организации,Organization name
+Ապրանքի նկարագիրը,Описание товара,Product description
+ԱՏԳ ԱԱ ծածկագիր,Код ТН ВЭД ЕАЭС,EAEU CN FEA code
+Ծագման երկիրը,Страна происхождения,Country of origin
+Բացթողման ամսաթիվը/ հաշվետու ամիս,Дата выпуска/отчётный месяц,Release date/reporting month
+ՀՎՀՀ,ИНН,Taxpayer identification number
+Տ Ե Ղ Ե Կ Ա Տ Վ ՈՒ Թ Յ ՈՒ Ն,Информация,Information
+Մ3,куб. м,cubic metre
+խոր.մ.,куб. м,cubic metre
+ԿԳ N,кг азота,kg nitrogen
+ԿԳ 2Օ,кг азота,kg nitrogen
+կգ(ազոտի),кг азота,kg nitrogen
+ՌԴ,Россия,Russia
+ԻԻՀ,Иран,Iran
+Միացյալ Թագավորություն,Соединенное Королевство,United Kingdom
+Արաբական Միացյալ Էմիրաթներ,Объединенные Арабские Эмираты,UAE
+ԵՄ,ЕВРОСОЮЗ,EU
+Թայվան,Тайвань (Китай),Taiwan
+Լյուքսեմբուրգ,Люксенбург,Luxembourg
+Մակեդոնիա,Македония,North Macedonia
+"Կորեա, ԺԺՀ",КНДР,North Korea
+Կորեա (ԿԺԺՀ),КНДР,North Korea
+Հյուսիսային Կորեա,Корея Народно-Демократическая Республика,North Korea
+Սերբիա և Չեռնոգորիա,Сербия и Черногория,Serbia and Montenegro
+Սեյշելյներ,Сейшельские Острова,Seychelles
+Սեյշելյան Կղզիներ,Сейшельские Острова,Seychelles
+Բոսնիա և Հերցոգովինա,Босния и Герцеговина,Bosnia and Herzegovina
+Վիրջինյան Կղզիներ (Բրիտանիա),Британские Виргинские Острова,British Virgin Islands
+Հաիթի,Гаити,Haiti
+"Պաղեստինյան տարածք, գրավյալ",Оккупированная палестинская территория,Occupied Palestinian Territory
+Տանզանիա,Танзания,Tanzania
+Լիբիական Արաբական Ջամահիրիա,Ливия,Libya
+Պուերտո-Ռիկո (ԱՄՆ),Пуэрто-Рико,Puerto Rico
+Լեսոտո,Лесото,Lesotho
+Լաոս (ԼԺԺՀ),Лаос,Laos
+Կոտ-Դիվուար,Кот-д'Ивуар,Côte d'Ivoire
+Աբխազիա,Абхазия,Abkhazia
+Չեխոսլովակիա,Чехословакия,Czechoslovakia
+Սեն-Բարտելեմի,Сен-Бартелеми,Saint Barthélemy
+Անգիլյա (Բրիտանիա),Ангилья,Anguilla
+Սեն Մարտին (Նիդերլանդներ),Синт-Мартен,Sint Maarten
+Մալդիվի,Мальдивы,Maldives
+Ջոնստոն ատոլլ,Атолл Джонстон,Johnston Atoll
+Սողոմոնյան Կղզիներ,Соломоновы Острова,Solomon Islands
+Անթիլյան Կղզիներ (Նիդեռլանդներ),Нидерландские Антильские Острова,Netherlands Antilles
+Նիդերլանդական Անթիլներ,Нидерландские Антильские Острова,Netherlands Antilles
+Անտիգուա և Բարբուդա,Антигуа и Барбуда,Antigua and Barbuda
+Բահամյան Կղզիներ,Багамские Острова,Bahamas
+Կոմորյան Կղզիներ,Коморские Острова,Comoros
+Հարավային Օսեթիա,Южная Осетия,South Ossetia
+Սենթ-Վինսենտ և Գրենադիններ,Сент-Винсент и Гренадины,Saint Vincent and the Grenadines
+Ֆոլկլենդյան Կղզիներ,Фолклендские Острова,Falkland Islands
+Ֆոլկլենդյան Կղզիներ (Մալվինյան),Фолклендские Острова,Falkland Islands
+Ֆրանսիական Հարավային տարածք,Французские Южные территории,French Southern Territories
+Հարավսլավիա,Югославия,Yugoslavia
+Մարիանյան Կղզիներ,Северные Марианские Острова,Northern Mariana Islands
+Թուրքմենիա,Туркмения,Turkmenistan
+Կոտ-Դիվուար,Кот-Дивуар,Côte d'Ivoire
+Պուերտո-Ռիկո,Пуэрто-Рико,Puerto Rico
+Սիեռա Լեոնե,Сьерра-Леoне,Sierra Leone
+Պաղեստին,"Палестинская территотия, оккупированна",Palestine
+Տանզանիա,"Танзания, Об'единенная Республика",Tanzania
+Սեն Մարտին (Նիդերլանդներ),Сен-Мартен (Нидерланды),Sint Maarten
+Ֆարերյան Կղզիներ,Острова Фареоре,Faroe Islands
+ԱՄՆ մանր կղզիներ,Малые Тихоокеанские отдаленные Острова (США),United States Minor Outlying Islands
+Հնդկական օվկիանոսի բրիտանական տարածք,Британская территория в Инд. океане,British Indian Ocean Territory
+Սալդո,Сальдо,Balance
+Սալդո,САЛЬДО,Balance
+արժեքը,Стоимость,Value
+վիճ. արժեք,Статистическая стоимость,Statistical value
+գանձում մլն.դրամ,"Сборы, млн драмов","Collection, million AMD"
+այդ թվում ՌԴ արտադրության,в том числе произведено в РФ,including production in the Russian Federation
+"արտ. մասը, % -ով",доля экспорта в %,export share (%)
+"ներ. մասը, % -ով",доля импорта в %,import share (%)
+Այդ թվում`ԵՏՄ,в том числе ЕАЭС,including EAEU
+I ԿԻՍԱՄՅԱԿ,I полугодие,First half-year
+Տ Ա Ր Ի,Год,Year
+ՏԱՐԲԵՐՈՒԹՅՈՒՆ,Разница,Difference
+Հաշվետու ժամանակահատված,Отчётный период,Reporting period
+ԱՐՏԱՔԻՆ ԵՎ ՓՈԽԱԴԱՐՁ ԱՌԵՎՏՐԻ ԸՆԴՀԱՆՈՒՐ ԱՐԴՅՈՒՆՔՆԵՐԸ,Общие итоги внешней и взаимной торговли,Overall foreign and mutual trade results
+ԵՏՄ ԱՆԴԱՄ ՊԵՏՈՒԹՅՈՒՆՆԵՐ,Государства-члены ЕАЭС,EAEU member states
+ԱՊՀ ԱՆԴԱՄ ՊԵՏՈՒԹՅՈՒՆՆԵՐ,Государства-члены СНГ,CIS member states
+Մաքսային արժեքի մեթոդ (մլն. դրամ),Метод таможенной стоимости (млн драмов),Customs value method (million AMD)
+ԵՄ երկրներ ընդամենը բոլոր մեթոդներով,Страны ЕС — всего всеми методами,EU countries — total by all methods
+Ընդամենը այլ երկրներ բոլոր մեթոդներով,Другие страны — всего всеми методами,Other countries — total by all methods
+Ընդամենը բոլոր երկրներ բոլոր մեթոդներով,Все страны — всего всеми методами,All countries — total by all methods
+10-15հազ.$,10–15 тыс. долларов,USD 10–15 thousand
+15-30 հազ. $,15–30 тыс. долларов,USD 15–30 thousand
+5-10 հազ.$,5–10 тыс. долларов,USD 5–10 thousand
+30 հազ.$-ից ավել,более 30 тыс. долларов,over USD 30 thousand
+Մինչ— 5հազ.$,до 5 тыс. долларов,under USD 5 thousand
+հազ.հատ,1000 шт,thousand units
+հազ.քմ,1000квм,thousand square metres
+զույգ,пар,pairs
+հազ.լ,1000л,thousand litres
+լիտր,л,litre
+հազ.զույգ,1000 пар,thousand pairs
+գ,г,gram
+լ.100%սպ.,л.100% сп.,litres of pure alcohol
+հազ.լ100%սպ,1000л.100% с,thousand litres of pure alcohol
+հազ.խմ,1000куб.м,thousand cubic metres
+հազ.կար,1000кар,thousand carats
+կար,кар,carat
+մ,м,metre
+100 հատ,100 шт,hundred units
+տ (N),т N,tonnes of nitrogen
+կգ N,кг N,kg nitrogen
+կգ(P2O5),кг P2O5,kg P2O5
+կգ K2O,кг K2O,kg K2O
+կգ KOH,кг KOH,kg KOH
+տK2O,т K2O,tonnes of K2O
+տ(P2O5),т P2O5,tonnes of P2O5
+տ (NaOH),т NaOH,tonnes of NaOH
+կգ (NaOH),кг NaOH,kg NaOH
+կգ(H2O2),кг H2O2,kg H2O2
+տ90%չ.ն,т 90% с/в,tonnes of 90% pure substance
+կգ 90% չ/ն,кг 90% с/в,kg of 90% pure substance
+մլն կվտ/ժ,млнкВт.ч,million kWh
+100000հատ,100000шт,100 thousand units
+100հազ.հատ,100 тысяч штук,100 thousand units
+100հազ.հ,100 тысяч штук,100 thousand units
+1000զույգ,тысяча пар,thousand pairs
+1000լ,тысяча литров,thousand litres
+1000խմ,тысяча куб. м,thousand cubic metres
+1000կար,тысяча карат,thousand carats
+1000քմ,тысяча кв. м,thousand square metres
+հզ.քառ.մ,тыс. кв. м,thousand square metres
+հզ.զույգ,тыс. пар,thousand pairs
+գրամ,грамм,gram
+հզ. լ100% սպ.,тыс. литров 100% спирта,thousand litres of pure alcohol
+հզ. լ 100% սպ.,тыс. литров 100% спирта,thousand litres of pure alcohol
+հազ.լ100%սպ,тыс. литров 100% спирта,thousand litres of pure alcohol
+1000լ100%սպ,тыс. литров 100% спирта,thousand litres of pure alcohol
+հազ.լ100%,тыс. литров 100% спирта,thousand litres of pure alcohol
+հզ.խոր.մ,тыс. куб. м,thousand cubic metres
+կալիումի օքսիդ կգ,кг оксида калия,kg potassium oxide
+կգ(ջրածնի),кг водорода,kg hydrogen
+կյուրի,кюри,curie
+քանակ հատ,"Количество, штук","Quantity, units"
+մլն լ,млн литров,million litres
+Ներմուծում,ИМПРОТ,Import
+հազար ԱՄՆ դոլար,стоимость тыс. долл.,value in thousand USD
+Արժեք,стоим.,Value
+Տեսակարար կշիռը ընդհանուրի մեջ,в % к итогу,share of total
+Հեռավոր արտասահման,ДАЛЬНЕЕ ЗАРУБЕЖЬЕ,Non-CIS countries
+կգ(H),кг водорода,kg hydrogen
+տ(H),тонна водорода,tonne of hydrogen
+տ KOH,тонна KOH,tonne of KOH
+Հատած ծաղիկներ և կոկոններ,Срезанные цветы и бутоны,Cut flowers and flower buds
+"Ռումբ, հրթիռ և նման միջոց մարտական գործողության, դրանց մասեր; փամփուշտ, այլ զինամթերք","Бомбы, гранаты, торпеды, мины, ракеты и аналогичные боеприпасы и их части; патроны и прочие боеприпасы","Bombs, grenades, torpedoes, mines, missiles and similar munitions of war and parts thereof; cartridges and other ammunition"
+"Ռումբ, հրթիռ և նման միջոց մարտ. գործողության, դրանց մասեր; փամփուշտ, այլ զինամթերք","Бомбы, гранаты, торпеды, мины, ракеты и аналогичные боеприпасы и их части; патроны и прочие боеприпасы","Bombs, grenades, torpedoes, mines, missiles and similar munitions of war and parts thereof; cartridges and other ammunition"
+Ադամանդ,Алмазы,Diamonds
+Մասեր և պարագաներ 9301-9304 դիրքերի արտադրատեսակների,Части и принадлежности изделий товарных позиций 9301–9304,Parts and accessories of articles of headings 9301–9304
+Գազա (Պաղեստին),Газа (Палестина),Gaza (Palestine)
+"Զենք հրազենային այլ և նման սարք, գործող պայթուցիկ լիցքով","Прочее огнестрельное оружие и аналогичные устройства, действующие с использованием взрывного заряда","Other firearms and similar devices operating by an explosive charge"
+"Զենք հրազենային այլ — նման սարք, գործող պայթուցիկ լիցքով","Прочее огнестрельное оружие и аналогичные устройства, действующие с использованием взрывного заряда","Other firearms and similar devices operating by an explosive charge"
+"Խմորման ենթարկված այլ ըմպելիք (խնձորի, տանձի սիդր, մեղրաըմպելիք)","Прочие сброженные напитки (сидр, перри, медовый напиток)","Other fermented beverages (cider, perry, mead)"
+"0713, 0714 դիրքերի կամ 08 խմբի ապրանքների մանր և խոշոր աղացվածքի ալյուր","Мука тонкого и грубого помола из товаров позиций 0713, 0714 или группы 08","Flour and meal of products of headings 0713, 0714 or Chapter 08"
+"0713, 0714 ապր. դիրքերի կամ 08 խմբի մանր և խոշոր աղացվածքի ալյուր","Мука тонкого и грубого помола из товаров позиций 0713, 0714 или группы 08","Flour and meal of products of headings 0713, 0714 or Chapter 08"
+Ածիկ,Солод,Malt
+Գիպս,Гипс,Gypsum
+"Թուր, թրա, մարզա -սուսեր, սվին, նիզակ և նման զենք, մասեր","Мечи, сабли, палаши, шпаги, рапиры и аналогичное оружие и их части","Swords, cutlasses, bayonets, lances and similar arms and parts thereof"
+"Թուր, թրա-, մարզա- սուսեր, սվին, նիզակ և նման զենք, մասեր","Мечи, сабли, палаши, шпаги, рапиры и аналогичное оружие и их части","Swords, cutlasses, bayonets, lances and similar arms and parts thereof"
+"Հրացան և ատրճանակ, ոչ 9303 կամ 9304 դիրքերում ներառած","Винтовки и пистолеты, кроме включённых в позиции 9303 или 9304","Rifles and pistols other than those included in heading 9303 or 9304"
+"Զենք այլ, ոչ 9307 դիրքում նշած",Прочее оружие кроме указанного в позиции 9307,Other arms other than those specified in heading 9307
+"Զենք մարտական տիպի, ոչ հրացան, ատրճանակ և 9307 դիրքի զենք","Военное оружие кроме револьверов, пистолетов и оружия позиции 9307","Military weapons other than revolvers, pistols and arms of heading 9307"
+"Հատիկ և փոշի չուգունից, սև մետաղից","Гранулы и порошки из чугуна или чёрных металлов","Granules and powders of pig iron or iron and steel"
+Հատիկավոր կակաո,Какао-порошок,Cocoa powder
+"<=300լ, սև մետաղից","вместимостью не более 300 л, из чёрных металлов","capacity not exceeding 300 litres, of iron or steel"
+Ալյուր,Мука,Flour
+արհեստական մեղր,Искусственный мёд,Artificial honey
+խտահյութ,Концентрат,Concentrate
+Հանքանյութեր,Минеральные продукты,Mineral products
+Մաթ,Мате,Mate
+Շոկոլադ,Шоколад,Chocolate
+"Քարե, գիպսե, ցեմենտե արտադրանք","Изделия из камня, гипса и цемента","Articles of stone, plaster and cement"
+Ֆիզիկական անձանց կողմից տեղափոխվող այլ ապրանքներ,Прочие товары перемещаемые физическими лицами,Other goods carried by natural persons
+այդ թվում` ԵՏՄ երկրներից,в том числе из стран ЕАЭС,including from EAEU countries
+կարատ,карат,carat
+հզ. կվտ/ժ,тыс. кВт·ч,thousand kWh
+հզ.լիտր,тыс. литров,thousand litres
+Այլ պետություններ,Другие государства,Other states
+Արդյունաբերական այլ արտադրանք,Прочая промышленная продукция,Other industrial products
+Արտաքին առևտուր` այդ թվում,Внешняя торговля в том числе,Foreign trade including
+Արտաքին առևտուր՝ այդ թվում,Внешняя торговля в том числе,Foreign trade including
+Բանան,Бананы,Bananas
+Բենզին,Бензин,Petrol
+Բենզին ավտոմոբիլային,Бензин автомобильный,Motor gasoline
+Բուսական ծագմամբ մթերքներ,Продукты растительного происхождения,Products of plant origin
+Դիզ. վառելիք,Дизельное топливо,Diesel fuel
+"Թանկ. քարեր, մետաղներ","Драгоценные камни и металлы","Precious stones and metals"
+"Թուղթ, ստվարաթուղո և արտադրանք","Бумага, картон и изделия из них","Paper, paperboard and articles thereof"
+"Թուղթ, ստվարաթուղո — արտադրանք","Бумага, картон и изделия из них","Paper, paperboard and articles thereof"
+Թռչնի միս,Мясо птицы,Poultry meat
+Լոլիկ,Томаты,Tomatoes
+Ծխախոտ և հումք,Табак и табачное сырьё,Tobacco and raw tobacco
+Ծխախոտ — հումք,Табак и табачное сырьё,Tobacco and raw tobacco
+Կարագ,Сливочное масло,Butter
+Կենդանի կենդանիներ և կենդ.սննդամթերք,Живые животные и продукты животного происхождения,Live animals and animal products
+Կենդանի կենդանիներ — կենդ.,Живые животные и продукты животного происхождения,Live animals and animal products
+Կենդանի կենդանիներ — կենդ.սննդամթերք,Живые животные и продукты животного происхождения,Live animals and animal products
+Ձավար,Крупы,Groats
+Ձեթ,Масло,Oil
+Մաքսային մարմինների կողմից գանձված,Взимаемые таможенными органами,Collected by customs authorities
+Մետաղներ և արտադրանք,Металлы и изделия из них,Metals and articles thereof
+Մետաղներ — արտադրանք,Металлы и изделия из них,Metals and articles thereof
+"Մեքենաներ, սարքավ-ներ, փոխադրամիջոցներ","Машины, оборудование и транспортные средства","Machinery, equipment and vehicles"
+"Մեքենաներ, սարքավորումներ, մեխանիզմներ","Машины, оборудование и механизмы","Machinery, equipment and mechanisms"
+"Մեքենաներ, սարքավորումներ,","Машины, оборудование и механизмы","Machinery, equipment and mechanisms"
+Մինչև 5հազ.$,до 5 тыс. долларов,under USD 5 thousand
+"Մորթի, կաշի և արտադրանք","Сырьё кожевенное, кожа и изделия из них","Hides, skins, leather and articles thereof"
+"Մորթի, կաշի, արտադրանք","Сырьё кожевенное, кожа и изделия из них","Hides, skins, leather and articles thereof"
+"Մորթի, կաշի — արտադրանք","Сырьё кожевенное, кожа и изделия из них","Hides, skins, leather and articles thereof"
+Նարինջ,Апельсины,Oranges
+"Շաքարավազ, հումք","Сахарный тростник, сырьё","Sugar cane, raw"
+Ոչ թանկարժեք մետաղներ և արտադրանք,Недрагоценные металлы и изделия из них,Base metals and articles thereof
+"Պատրաստի սննդամթերք, ալկոհոլ. և ոչ ալկոհոլային խմիչքներ, ծխախոտ","Готовые пищевые продукты, алкогольные и безалкогольные напитки, табак","Prepared foodstuffs, alcoholic and non-alcoholic beverages, tobacco"
+"Պոլիմերներ, պլաստմասսա, կաուչուկ և արտադրանք","Полимеры, пластмассы, каучук и изделия из них","Polymers, plastics, rubber and articles thereof"
+"Սննդեղեն, գյուղ. հումք","Пищевые продукты и сельскохозяйственное сырьё","Food products and agricultural raw materials"
+Վառելիքա-էներգետիկ ապր-ր,Топливно-энергетические товары,Fuel and energy products
+Տեքստիլ և արտադրանք,Текстиль и изделия из него,Textiles and articles thereof
+Տեքստիլ — արտադրանք,Текстиль и изделия из него,Textiles and articles thereof
+"Տեքստիլ, կոշկեղեն","Текстиль и обувь","Textiles and footwear"
+Փայտ և արտադրանք,Древесина и изделия из неё,Wood and articles thereof
+Փայտ — արտադրանք,Древесина и изделия из неё,Wood and articles thereof
+Փայտեղեն և թղթե արտադրանք,Древесные и бумажные товары,Wood and paper products
+Փայտեղեն — թղթե արտադրանք,Древесные и бумажные товары,Wood and paper products
+Փոխադրամիջոցներ,Транспортные средства,Vehicles
+"Քարե,գիպսե արտադրանք, կերամիկա, ապակի","Изделия из камня и гипса, керамика и стекло","Articles of stone and plaster, ceramics and glass"
+"Քարե, գիպսե արտադր., կերամիկա, ապակի","Изделия из камня и гипса, керамика и стекло","Articles of stone and plaster, ceramics and glass"
+"Քիմիական արտադրանք, կաուչուկ","Химическая продукция и каучук","Chemical products and rubber"
+Քիմիական և հարակից ճյուղերի արտադրանք,Продукция химической и смежных отраслей,Products of the chemical and allied industries
+Քիմիական — հարակից ճյուղերի արտադրանք,Продукция химической и смежных отраслей,Products of the chemical and allied industries
+"Օպտիկա, ֆոտո, կինո, չափիչ, բժշկական սարքավորումներ","Оптические, фотографические, кинематографические, измерительные и медицинские приборы","Optical, photographic, cinematographic, measuring and medical instruments"
+Ֆիզ. անձինք,Физические лица,Natural persons
+ավտոմոբիլային,автомобильный,road
+երկաթուղային,железнодорожный,rail
+օդային,воздушный,air
+ստացիոնար,стационарный,stationary
+գանձում մլն.դր,"Сборы, млн драмов","Collection, million AMD"
+մաքս.արժեք մլն.դրա,"Таможенная стоимость, млн драмов","Customs value, million AMD"
+կգ(ֆոսֆորի),кг фосфора,kg phosphorus
+հազ. կյուրի,тысяча кюри,thousand curies
+ԱՏԳ ԱԱ ապրանքային խումբը,Товарная группа ТН ВЭД ЕАЭС,EAEU CN FEA commodity group
+Ապրանքային դիրքը,Товарная позиция,Commodity heading
+Ենթադիրքը,Субпозиция,Subheading
+Խումբը,Группа,Group
+Աճի տեմպը (%),Темп роста (%),Growth rate (%)
+Այլ ապրանքաշրջ-ն,Прочий товарооборот,Other turnover
+ԵԱՏՄ ԱՏԳ ԱԱ ծածկագրի կարգը,Порядок кода ТН ВЭД ЕАЭС,EAEU CN FEA code procedure
+2) 1-ին կետում չնշված սուբյեկտների կողմից,2) субъектами не указанными в пункте 1,2) by entities not specified in point 1
+ԸՆԴԱՄԵՆԸ` ԱՅԴ ԹՎՈՒՄ՝,Всего в том числе,Total including
+ԸՆԴԱՄԵՆԸ` այդ թվում,Всего в том числе,Total including
+Իրավաբանական անձանց կողմից,Юридическими лицами,By legal entities
+Ֆիզիկական անձանց կողմից,Физическими лицами,By natural persons
+Մնացած երկրներ,Прочие страны,Other countries
+Մարդ. օգնություն,Гуманитарная помощь,Humanitarian aid
+Մանկական սնունդ,Детское питание,Baby food
+Մանկական սնունս,Детское питание,Baby food
+Վիճակագրական արժեք,Статистическая стоимость,Statistical value
+Քանակ (տոննա),Количество (тонны),Quantity (tonnes)
+այլ մեթոդ,Другой метод,Other method
+այլ մեթոդ %,"Другой метод, %","Other method, %"
+մաքս. արժեք,Таможенная стоимость,Customs value
+Դեղորայք,Лекарственные средства,Medicaments
+ԵՄ երկրներ ընդամենը բոլոր մեթոդներով (մլն. դրամ),Страны ЕС — всего всеми методами (млн драмов),EU countries — total by all methods (million AMD)
+Ընդամենը այլ երկրներ բոլոր մեթոդներով (մլն. դրամ),Другие страны — всего всеми методами (млн драмов),Other countries — total by all methods (million AMD)
+Ընդամենը բոլոր երկրներ բոլոր մեթոդներով (մլն. դրամ),Все страны — всего всеми методами (млн драмов),All countries — total by all methods (million AMD)
+ԵՐՐՈՐԴ ԵՐԿՐՆԵՐ,Третьи страны,Third countries
+"Բոնէյր, Սինտ Էստատւս և Սաբա","Бонэйр, Синт-Эстатиус и Саба","Bonaire, Sint Eustatius and Saba"
+Լիբիա,Ливия,Libya
+Ջիբուտի,Джибути,Djibouti
+Կոնգոյի Ժողովրդավարական,Демократическая Республика Конго,Democratic Republic of the Congo
+"Կորեա, ԺՀ",Корея,Korea
+ՆՀ Մակեդոնիա,Северная Македония,North Macedonia
+Ծնդյան Կղզի,Остров Рождества,Christmas Island
+Կենտրոնական Աֆրիկյան,Центральноафриканская Республика,Central African Republic
+Կորեաի հանրապետ.,Республика Корея,Republic of Korea
+"Կարթեր ձկնորսական և այլ պիտույք; խայծ թռչունի","Рыболовные снаряды и аналогичные принадлежности; чучела птиц","Fishing creels and similar equipment; decoy birds"
+"Հաստոց մետաղի մշակման` դրոշմումով, կռումով;","Станки для обработки металла ковкой или штамповкой","Machine tools for working metal by forging or stamping"
+"Մասեր երկաթուղային լոկոմոտիվի, տրամվայի",Части железнодорожных локомотивов или трамваев,Parts of railway locomotives or tramways
+"Մետաղներ` ալկալիական կամ հողալկալիական;","Щелочные или щёлочноземельные металлы","Alkali or alkaline-earth metals"
+"Վառելիքային փայտանյութ; թեփ և թափոն","Топливная древесина; щепа и отходы","Fuel wood; chips and waste"
+Սարքեր և ապարատուրա ավտոմատ կարգավորման,Приборы и аппаратура для автоматического регулирования или управления,Automatic regulating or controlling instruments and apparatus
+"Պոլիմերներ, պլաստմասսա, կաուչուկ","Полимеры, пластмассы и каучук","Polymers, plastics and rubber"
+"Պոլիմերներ, պլաստմասսա, կաուչուկ — արտադրանք","Полимеры, пластмассы, каучук и изделия из них","Polymers, plastics, rubber and articles thereof"
+"Պատրաստի սննդամթերք, ալկոհոլ.","Готовые пищевые продукты и алкогольные напитки","Prepared foodstuffs and alcoholic beverages"
+"Պատրաստի սննդամթերք, ալկոհոլ. — ոչ ալկոհոլային խմիչքներ, ծխախոտ","Готовые пищевые продукты, алкогольные и безалкогольные напитки, табак","Prepared foodstuffs, alcoholic and non-alcoholic beverages, tobacco"
+"Ոչ թանկարժեք մետաղներ — արտադրանք","Недрагоценные металлы и изделия из них","Base metals and articles thereof"
+Մարոկո,Марокко,Morocco
+Անդորա,Андорра,Andorra
+"8801,8802, կամ 8806 ապրանքային դիրքերում ընդգրկված թռչող ապարատների մասեր","Части летательных аппаратов товарных позиций 8801, 8802 или 8806","Parts of aircraft of heading 8801, 8802 or 8806"
+"Ալկոհոլային, ոչ ալկ. խմիչքներ","Алкогольные и безалкогольные напитки","Alcoholic and non-alcoholic beverages"
+"Կազմ., անհատ ձեռն.","Организации и индивидуальные предприниматели","Organizations and individual entrepreneurs"
+"այլ սարք ձայնի, պատկերի կամ այլ տվյալի ընդունման կամ հաղորդման","прочая аппаратура для приёма или передачи звука, изображения или других данных","other apparatus for receiving or transmitting voice, images or other data"
+անվտանգությունը փոխադրամիջոցների (ոչ 8608 դիրքում նշած),безопасности транспортных средств (кроме указанной в позиции 8608),safety of vehicles (other than that specified in heading 8608)
+անօրգանական թթվածնային միացություններ,неорганические кислородные соединения,inorganic oxygen compounds
+աստղագիտական սարք և դրանց հենակ,астрономические приборы и их опоры,astronomical instruments and their mountings
+դրանց մասեր,их части,parts thereof
+էլեկտրական հաղորդիչ; կաբել թելքաօպտիկ,электрический проводник; кабель оптоволоконный,electrical conductor; optical fibre cable
+ծագման,происхождения,of origin
+կամ ղեկավարման,или управления,or control
+կամ պլաստմասսայից,или из пластмассы,or of plastics
+կոլոիդական,коллоидный,colloidal
+"կորացման, կտրող, փորիչ; մամլիչ մետաղի մշակման","гибочные, режущие, пробивные; прессы для обработки металла","bending, cutting or punching machines; presses for working metal"
+հանքանյութերից,из минеральных материалов,of mineral materials
+հարմարանքի համար,для приспособления,for an apparatus
+"մանկաներ; սուլիչ և փողային ազդանշանային գործիքներ այլ","прочие игрушки; кии и духовые сигнальные инструменты","other toys; cues and other wind signalling instruments"
+"մանվածքի, նյութերի ծածկապատման; մանածագործ գործվածքի կծկման, կտրման, ծակման","для покрытия пряжи или материалов; для складывания, резки или перфорации текстильных тканей","for coating yarn or materials; for folding, cutting or perforating textile fabrics"
+"մետաղներ հազվագյուտ հողերի, սկանդիում և իտրիում; սնդիկ","металлы редкоземельные, скандий и иттрий; ртуть","rare-earth metals, scandium and yttrium; mercury"
+նիտրոնացված ածանցյալներ,нитрованные производные,nitrated derivatives
+նյութերից,из материалов,of materials
+նյութի հետ համակցված; մեխանիկական խտարար,в комбинации с другим материалом; механические уплотнения,combined with other material; mechanical seals
+նյութից,из материала,of material
+շարժիչային վագոնի կամ շարժակազմի,моторного вагона или подвижного состава,of a motor coach or rolling stock
+"պատրաստելու, ոչ կարի մեքենա","для изготовления, кроме швейных машин","for making, other than sewing machines"
+պարունակությամբ` չկշռածրարած,содержащие невулканизованные,containing unvulcanised material
+ջարդոն,лом,scrap
+սենյակային խաղեր,комнатные игры,indoor games
+"ստվարաթղթից իրերի արտադրության, ներառյալ բոլոր տեսակի կտրող մեքենաներ","для производства изделий из картона, включая все виды режущих машин","for making articles of paperboard, including all types of cutting machines"
+ստվարաթուղթ ձեռքով կաղապարված,картон ручного формования,hand-made paperboard
+տեսակի կտրող մեքենաներ,режущие машины данного вида,cutting machines of this type
+տղամարդու կամ տղայի,мужские или для мальчиков,men's or boys'
+փայտանյութի,древесины,of wood
+արտադրանք,изделия,products
+"Ածխաջրածիների սուլֆացված, նիտրացված կամ","Сульфированные, нитрованные или другие производные углеводородов","Sulphonated, nitrated or other derivatives of hydrocarbons"
+"Ապրանքներ զվարճալիքների համար, սեղանի կամ","Товары для развлечений, настольные или комнатные игры","Articles for entertainment, table or indoor games"
+"Հեռադիտակ, այլ տեսողական խողովակ; այլ","Бинокли и прочие оптические трубы; прочие приборы","Binoculars and other optical tubes; other instruments"
+Միջադիր և նման խտվածք թերթավոր մետաղից այլ,Прокладки и аналогичные уплотнения из листового металла в комбинации с другим материалом,Gaskets and similar joints of metal sheeting combined with other material
+Ոչ թանկարժեք մետաղներ —,Недрагоценные металлы —,Base metals —
+Քիմիական — հարակից ճյուղերի,Химической и смежных отраслей,Chemical and allied industries
+"Օպտիկա, ֆոտո, կինո, չափիչ,","Оптические, фотографические, кинематографические, измерительные","Optical, photographic, cinematographic and measuring instruments"
+բժշկական սարքավորումներ,медицинское оборудование,medical equipment
+մեխանիզմներ,механизмы,mechanisms
+մետաղներ — դրանցից արտադրանք,металлы и изделия из них,metals and articles thereof
+— արտադրանք,— изделия,— products
+"— ոչ ալկոհոլային խմիչքներ, ծխախոտ","— безалкогольные напитки и табак","— non-alcoholic beverages and tobacco"
+Անթիլյան Կղզիներ (Նիդեռլանդներ),Нидерландские Антильские Острова,Netherlands Antilles
+Ճենակավ,Каолин,Kaolin
+կյուրի,КИ,curie
+գր. Բ/Ի,грамм делящихся изотопов,gram of fissile isotopes
+կգ Բ/Ի,килограмм делящихся изотопов,kilogram of fissile isotopes
+տ(H2O2),т H2O2,tonnes of H2O2
+հզ. կվտ/ժ,1000 кВт.ч,thousand kWh
+ԸՆԴԱՄԵՆԸ՝ այդ թվում,ИТОГО: в том числе,TOTAL: including
+"Հրազենային այլ զենք և նման սարքեր","Оружие огнестрельное прочее и аналог. устройства, действующие посредством использованияия заряда взрывчатого вещества (напр., спортивные ружья и винтовки, огнестрельное оружие, заряжаемое с дула, ракетницы и проч. устройства для пуска сигнальных ракет)","Other firearms and similar devices operating by an explosive charge"
+"Այլ զենք","Оружие прочее (например, пружинные, пневматические или газовые ружья и пистолеты, дубинки), кроме указанного в товарной позиции 9307","Other arms other than those specified in heading 9307"
+"Ատրճանակներ և ռևոլվերներ","Револьверы и пистолеты, кроме входящих в товарную позицию 9303 или 9304","Revolvers and pistols other than those of heading 9303 or 9304"
+"Պատրաստի սննդամթերք, ալկոհոլային և ոչ ալկոհոլային խմիչքներ, ծխախոտ","Готовые пищевые продукты, алк. И безалк. напитки, табак","Prepared foodstuffs, alcoholic and non-alcoholic beverages, tobacco"
+"Ֆիզիկական անձանց, միջազգային փոստային կամ սուրհանդակային բեռների համար","Для физических лиц, международной почтовой или курьерской груз","For natural persons, international postal or courier cargo"
+Փայտ և փայտի արտադրանք,Древесина и изделия из древесины,Wood and articles of wood
+"Քար, ցեմենտ, մոցիք; ապակի և ապակու արտադրանք","Изделия из камня, цемента, слюды; стекло и изделия из него","Stone, cement and mica articles; glass and glassware"
+"Օպտիկական, ֆոտոգրաֆիկ և բժշկական գործիքներ և սարքեր","Инструменты и аппараты оптические, фотографические, медицинские","Optical, photographic and medical instruments and apparatus"
+Ծածկման գործակից,Коэффицент покрытия,Coverage ratio
+"Մեքենաներ, սարքավորումներ և մեխանիզմներ","Машины, оборудованые и механизмы","Machinery, equipment and mechanisms"
+"Թուրեր, սուսերներ, սվիններ և նման զենք; դրանց մասեր և պահարաններ","Мечи, сабли, шпаги, палаши, штыки, пики и аналогичное оружие, части перечисленного оружия, ножны и чехлы к нему","Swords, sabres, rapiers, cutlasses, bayonets, pikes and similar arms; parts, scabbards and sheaths"
+"Մորթի, կաշի, բնական մորթի և դրանց արտադրանք","Необработанные шкуры и кожа, натуральный мех и изделия из них","Raw hides and skins, leather, natural fur and articles thereof"
+"Կոշիկ, գլխարկներ, հովանոցներ","Обувь, головные уборы, зонты","Footwear, headgear and umbrellas"
+"Պոլիմերներ, պլաստմասսա, կաուչուկ, ռետին և դրանց արտադրանք","Полимерные материалы, пластмассы, каучук, резина и изделия из них","Polymers, plastics, rubber and articles thereof"
+Քիմիական և հարակից ճյուղերի արտադրանք,Продукция химич. и связанных с ней отраслей промышленности,Products of the chemical and allied industries
+Փոխադրամիջոցներ,Транспортые средства,Vehicles

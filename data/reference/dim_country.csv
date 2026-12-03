@@ -1,0 +1,255 @@
+country_code,iso_alpha2,name_en,name_hy,name_ru,is_special
+4,,Afghanistan,Աֆղանստան,Афганистан,false
+8,,Albania,Ալբանիա,Албания,false
+10,,Antarctica,Անտարկտիկա,Антарктика,false
+12,,Algeria,Ալժիր,Алжир,false
+16,,Saoma,Սամոա,Самоа,false
+20,,Andorra,Անդորրա,Aндорра,false
+24,UC,Angola,Անգոլա,Ангола,false
+28,,Antigua and Barbuda,Անտիգուա և Բարբուդա,Антигуа и Барбуда,false
+31,,Azerbaijan,Ադրբեջան,Азербайджан,false
+32,AR,Argentina,Արգենտինա,Аргентина,false
+36,AU,Australia,Ավստրալիա,Австралия,false
+40,AT,Austria,Ավստրիա,Австрия,false
+44,BS,Bahamas,Բահամաներ,Багамы,false
+48,,Bahrain,Բահրեյն,Бахрейн,false
+50,,Bangladesh,Բանգլադեշ,Бангладеш,false
+51,,Armenia,Հայաստան,Армения,false
+52,,Barbados,Բարբադոս,Барбадос,false
+56,BE,Belgium,Բելգիա,Бельгия,false
+60,,Bermuda,Բերմուդա,Бермуды,false
+64,,Bhutan,Բութան,Бутан,false
+68,,Bolivia,Բոլիվիա,Боливия,false
+70,,Bosnia Herzegovina,Բոսնիա և Հերցեգովինա,Босния и Герцеговина,false
+72,,Botswana,Բոցվանա,Ботсвана,false
+74,,Bouvet Island,Բուվե Կղզի,Остров Бувэ,false
+76,BR,Brazil,Բրազիլ,Бразилия,false
+84,BZ,Belize,Բելիզ,Белиз,false
+86,,British Indian Ocean Territory,Բրիտանական տարածք Հնդկական օվկիանոսում,Британская Территория в Индийском Океане,false
+90,,Solomon Islands,Սողոմոնի Կղզիներ,Соломоновы Острова,false
+92,VG,"Virgin Islands, British","Վիրջինյան Կղզիներ, Բրիտանական","Виргинские Острова, Британские",false
+96,,Brunei Darussalam,Բրունեյ Դարուսսալամ,Бруней-Даруссалам,false
+100,BG,Bulgaria,Բուլղարիա,Болгария,false
+104,,Myanmar,Մյանմա,Мьянма,false
+108,,Burundi,Բուրունդի,Бурунди,false
+112,BY,Belarus,Բելառուս,Беларусь,false
+116,,Cambodia,Կամբոջա,Камбоджа,false
+120,,Cameroon,Կամերուն,Камерун,false
+124,CA,Canada,Կանադա,Канада,false
+132,,Cape Verde,Կաբու Վերդի,Кабо-Верде,false
+136,KY,Cayman Islands,Կայմանի Կղզիներ,Острова Кайман,false
+140,,Central African Republic,Կենտրոնական Աֆրիկայի Հանրապետություն,Центрально-Африканская Республика,false
+144,LK,Sri Lanka,Շրի Լանկա,Шри-Ланка,false
+148,,Chad,Չադ,Чад,false
+152,CL,Chile,Չիլի,Чили,false
+156,CN,China,Չինաստան,Китай,false
+158,,"Taiwan, Province of China","Տայվան, Չինաստանի նահանգ",Тайвань (провинция Китая),false
+162,,Christmas Island,Ծննդյան Կղզի,Остров Рождества,false
+166,,Cocos (Keeling) Islands,Կոկոսյան (Քիլինգ) Կղզիներ,Кокосовые (Килинг) Острова,false
+170,,Colombia,Կոլումբիա,Колумбия,false
+174,,Comoros,Կոմորներ,Коморы,false
+175,,Mayotte,Մայոտե,Майотта,false
+178,,Congo,Կոնգո,Конго,false
+180,,"Congo, Democratic Republic of the",Կոնգոյի Ժողովրդավարական Հանրապետություն,"Конго, Демократическая Республика",false
+184,,Cook Islands,Կուկի Կղզիներ,Острова Кука,false
+188,CR,Costa Rica,Կոստա Ռիկա,Коста-Рика,false
+191,HR,Croatia,Խորվաթիա,Хорватия,false
+192,CU,Cuba,Կուբա,Куба,false
+196,CY,Cyprus,Կիպրոս,Кипр,false
+203,CZ,Czech Republic,Չեխիայի Հանրապետություն,Чешская Республика,false
+204,,Benin,Բենին,Бенин,false
+208,DK,Denmark,Դանիա,Дания,false
+212,DM,Dominica,Դոմինիկա,Доминика,false
+214,DO,Dominican Republic,Դոմինիկայի Հանրապետություն,Доминиканская Республика,false
+218,EC,Ecuador,Էկվադոր,Эквадор,false
+222,,El Salvador,Էլ Սալվադոր,Эль-Сальвадор,false
+226,,Equatorial Guinea,Հասարակածային Գվինեա,Экваториальная Гвинея,false
+231,ET,Ethiopia,Եթովպիա,Эфиопия,false
+232,,Eritrea,Էրիթրեա,Эритрея,false
+233,EE,Estonia,Էստոնիա,Эстония,false
+234,,Faeroe Islands,Ֆարերյան Կղզիներ,Фарерские Острова,false
+238,,Folkland Islands (Malvinas),Ֆոլկլենդյան (Մալվինյան) Կղզիներ,Фолклендские Острова (Мальвинские),false
+239,,South Georgia and the South Sandwich Islands,Հարավային Ջորջիա և Հարավային Սանդվիչյան Կղզիներ,Южная Джорджия и Южные Сандвичевы Острова,false
+242,,Fiji,Ֆիջի,Фиджи,false
+246,FI,Finland,Ֆինլանդիա,Финляндия,false
+248,,Aland Islands,Էլանդյան Կղզիներ,Эландские Острова,false
+250,FR,France,Ֆրանսիա,Франция,false
+254,,French Guiana,Ֆրանսիական Գվիանա,Французская Гвиана,false
+258,,French Polynesia,Ֆրանսիական Պոլինեզիա,Французская Полинезия,false
+260,,French Southern Terrirories,Ֆրանսիական Հարավային տարածքներ,Французские Южные Территории,false
+262,,Djibouti,Ջիբութի,Джибути,false
+266,,Gabon,Գաբոն,Габон,false
+268,GE,Georgia,Վրաստան,Грузия,false
+270,,Gambia,Գամբիա,Гамбия,false
+275,,"Palestinian Territory, Occupied",Պաղեստինյան տարածք,Палестинская территория,false
+276,DE,Germany,Գերմանիա,Германия,false
+288,GH,Ghana,Գանա,Гана,false
+292,GI,Gibraltar,Ջիբրալթար,Гибралтар,false
+296,,Kiribati,Կիրիբատի,Кирибати,false
+300,GR,Greece,Հունաստան,Греция,false
+304,,Greenland,Գրենլանդիա,Гренландия,false
+308,,Grenada,Գրենադա,Гренада,false
+312,,Guadeloupe,Գվադելուպա,Гваделупа,false
+316,,Guam,Գուամ,Гуам,false
+320,,Guatemala,Գվատեմալա,Гватемала,false
+324,,Guinea,Գվինեա,Гвинея,false
+328,,Guyana,Գայանա,Гайана,false
+332,,Haiti,Հայիթի,Гаити,false
+334,,Heard Island and McDonald Islands,Հերդ Կղզի և Մակդոնալդ Կղզիներ,Остров Херд и Острова Макдональд,false
+336,,Vatican City State,Վատիկան Քաղաքի Պետություն,Ватикан государство-город,false
+340,,Honduras,Հոնդուրաս,Гондурас,false
+344,HK,Hong Kong,Հոնկոնգ,Гонконг,false
+348,HU,Hungary,Հունգարիա,Венгрия,false
+352,IS,Iceland,Իսլանդիա,Исландия,false
+356,IN,India,Հնդկաստան,Индия,false
+360,ID,Indonesia,Ինդոնեզիա,Индонезия,false
+364,IR,Islamic Republic of Iran,Իրանի Իսլամական Հանրապետություն,"Иран, Исламская Республика",false
+368,IQ,Iraq,Իրաք,Ирак,false
+372,IE,Ireland,Իռլանդիա,Ирландия,false
+376,IL,Israel,Իսրայել,Израиль,false
+380,IT,Italy,Իտալիա,Италия,false
+384,CI,Cote d' Ivoire,Կոտ դ’Իվուար,Кот-д' Ивуар,false
+388,,Jamaica,Ջամայկա,Ямайка,false
+392,JP,Japan,Ճապոնիա,Япония,false
+398,KZ,Kazakhstan,Ղազախստան,Казахстан,false
+400,JO,Jordan,Հորդանան,Иордания,false
+404,,Kenya,Քենիա,Кения,false
+408,,Democratic People's Republic of Korea,Կորեայի Ժողովրդական Ժողովրդավարական Հանրապետություն (ԿԺԺՀ),Корейская Народно-Демократическая Республика,false
+410,KR,Republic of Korea,Կորեայի Հանրապետություն,"Корея, Республика",false
+414,,Kuwait,Քուվեյթ,Кувейт,false
+417,KG,Kyrgyzstan,Ղրղզստան,Кыргызстан,false
+418,,Lao People's Democratic Republic,Լաոսի Ժողովրդական Ժողովրդավարական Հանրապետություն,Лаосская Народно-Демократическая Республика,false
+422,LB,Lebanon,Լիբանան,Ливан,false
+426,,Lesotho,Լեսոթո,Лесото,false
+428,LV,Latvia,Լատվիա,Латвия,false
+430,LR,Liberia,Լիբերիա,Либерия,false
+434,,Libyan Arab Jamahiriya,Լիբիայի Արաբական Ջամահիրիա,Ливийская Арабская Джамахирия,false
+438,LI,Liechtenstein,Լիխտենշտայն,Лихтенштейн,false
+440,LT,Lithuania,Լիտվա,Литва,false
+442,LU,Luxembourg,Լյուքսեմբուրգ,Люксембург,false
+446,,Macao,Մակաո,Макао,false
+450,,Madagascar,Մադագասկար,Мадагаскар,false
+454,,Malawi,Մալավի,Малави,false
+458,MY,Malaysia,Մալայզիա,Малайзия,false
+462,,Maldives,Մալդիվներ,Мальдивы,false
+466,,Mali,Մալի,Мали,false
+470,MT,Malta,Մալթա,Мальта,false
+474,,Martinique,Մարտինիկա,Мартиника,false
+478,,Mauritania,Մավրիտանիա,Мавритания,false
+480,,Mauritius,Մավրիկիոս,Маврикий,false
+484,MX,Mexico,Մեքսիկա,Мексика,false
+492,,Monako,Մոնակո,Монако,false
+496,,Mongolia,Մոնղոլիա,Монголия,false
+498,MD,"Moldova, Republic of",Մոլդովայի Հանրապետություն,"Молдова, Республика",false
+499,,Montenegro,Չեռնոգորիա,Черногория,false
+500,,Montserrat,Մոնտսեռատ,Монтсеррат,false
+504,,Morocco,Մարոկկո,Марокко,false
+508,,Mozambique,Մոզամբիկ,Мозамбик,false
+512,OM,Oman,Օման,Оман,false
+516,,Namibia,Նամիբիա,Намибия,false
+520,,Nauru,Նաուրու,Науру,false
+524,,Nepal,Նեպալ,Непал,false
+528,NL,Netherlands,Նիդերլանդներ,Нидерланды,false
+530,,Netherlands Antilles,Նիդերլանդական Անտիլներ,Нидерландские Антилы,false
+531,,Curacao,Կյուրասաո,Кюрасао,false
+533,,Aruba,Արուբա,Аруба,false
+535,,"Bonaire, Sint Eustatius and Saba","Բոնեյր, Սինտ-Էստատիուս և Սաբա","Бонэйр, Синт-Эстатиус и Саба",false
+540,,New Caledonia,Նոր Կալեդոնիա,Новая Каледония,false
+548,,Vanuatu,Վանուատու,Вануату,false
+554,NZ,New Zealand,Նոր Զելանդիա,Новая Зеландия,false
+558,,Nicaragua,Նիկարագուա,Никарагуа,false
+562,,Niger,Նիգեր,Нигер,false
+566,,Nigeria,Նիգերիա,Нигерия,false
+570,,Niue,Նիուե,Ниуэ,false
+574,,Norfolk Island,Նորֆոլկ Կղզի,Остров Норфолк,false
+578,NO,Norway,Նորվեգիա,Норвегия,false
+580,,Northern Mariana Islands,Հյուսիսային Մարիանյան Կղզիներ,Северные Мариансие Острова,false
+581,,United States Minor Outlying Islands,Փոքր Խաղաղօվկիանոսյան Հեռավոր Կղզիներ (ԱՄՆ),Малые Тихоокеанские Отдаленные Острова Соедененных Штатов,false
+583,,"Micronesia, Federated States of",Միկրոնեզիայի Դաշնային Նահանգներ,"Микронезия, Федеративные Штаты",false
+584,,Marshall Islands,Մարշալյան Կղզիներ,Маршалловы Острова,false
+585,,Palau,Պալաու,Палау,false
+586,PK,Pakistan,Պակիստան,Пакистан,false
+591,PA,Panama,Պանամա,Панама,false
+598,,Papua New Guinea,Պապուա Նոր Գվինեա,Папуа-Новая Гвинея,false
+600,,Paraguay,Պարագվայ,Парагвай,false
+604,PE,Peru,Պերու,Перу,false
+608,PH,Philippines,Ֆիլիպիններ,Филиппины,false
+612,,Pitcairn,Պիտկերն,Питкерн,false
+616,PL,Poland,Լեհաստան,Польша,false
+620,PT,Portugal,Պորտուգալիա,Португалия,false
+624,,Guinea-Bissau,Գվինեա-Բիսաու,Гвинея-Бисау,false
+626,,Timor-Leste,Թիմոր-Լեշտի,Тимор-Лесте,false
+630,,Puerto Rico,Պուերտո-Ռիկո,Пуерто-Рико,false
+634,,Qatar,Կատար,Катар,false
+638,,Reunion,Ռեյունիոն,Реюньон,false
+642,RO,Romania,Ռումինիա,Румыния,false
+643,RU,Russian Federation,Ռուսաստանի Դաշնություն,Россия,false
+646,,Rwanda,Ռուանդա,Руанда,false
+652,,Saint-Barth?lemy,Սեն Բարտելմի,Сен-Бартельми,false
+654,,Saint Helena,Սուրբ Հեղինե,Святая Елена,false
+659,,Saint Kitts and Nevis,Սենթ Քիտս և Նևիս,Сент-Китс и Невис,false
+660,VG,Anguilla,Անգիլիա,Ангилья,false
+662,,Saint Lucia,Սենթ Լյուսիա,Сент-Люсия,false
+663,,Saint-Martin (French part),Սեն Մարտեն (Ֆրանսիա),Сен-Мартен (Франция),false
+666,,Saint Pierre and Miquelon,Սեն Պիեռ և Միքելոն,Сент-Пьер и Микелон,false
+670,,Saint Vincent and the Grenadines,Սենթ Վինսենթ և Գրենադիններ,Сент-Винсент и Гренадины,false
+674,,San Marino,Սան Մարինո,Сан-Марино,false
+678,,Sao Tome and Principe,Սան Տոմե և Պրինսիպի,Сан-Томе и Принсипи,false
+682,SA,Saudi Arabia,Սաուդյան Արաբիա,Саудовская Аравия,false
+686,,Senegal,Սենեգալ,Сенегал,false
+688,RS,Serbia,Սերբիա,Сербия,false
+690,SC,Seychelles,Սեյշելներ,Сейшелы,false
+694,SL,Sierra Leone,Սիեռա Լեոն,Сьерра-Леоне,false
+702,SG,Singapore,Սինգապուր,Сингапур,false
+703,SK,Slovakia,Սլովակիա,Словакия,false
+704,VN,Viet Nam,Վիետնամ,Вьетнам,false
+705,SI,Slovenia,Սլովենիա,Словения,false
+706,,Somalia,Սոմալի,Сомали,false
+710,ZA,South Africa,Հարավային Աֆրիկա,Южная Африка,false
+716,,Zimbabwe,Զիմբաբվե,Зимбабве,false
+724,ES,Spain,Իսպանիա,Испания,false
+732,,Western Sahara,Արևմտյան Սահարա,Западная Сахара,false
+736,,Sudan,Սուդան,Судан,false
+740,,Suriname,Սուրինամ,Суринам,false
+744,,Svalbard and Jan Mayen Islands,Սվալբարդ և Յան Մայեն,Шпицберген и Ян-Майен,false
+748,,Swaziland,Սվազիլենդ,Свазиленд,false
+752,SE,Sweden,Շվեդիա,Швеция,false
+756,CH,Switzerland,Շվեյցարիա,Швейцария,false
+760,SY,Syrian Arab Republic,Սիրիայի Արաբական Հանրապետություն,Сирийская Арабская Республика,false
+762,TJ,Tajikistan,Տաջիկստան,Таджикистан,false
+764,TH,Thailand,Թաիլանդ,Таиланд,false
+768,,Togo,Տոգո,Того,false
+772,,Tokelau,Տոկելաու,Токелау,false
+776,,Tonga,Տոնգա,Тонга,false
+780,,Trinidad and Tobago,Տրինիդադ և Տոբագո,Тринидад и Тобаго,false
+784,AE,United Arab Emirates,Արաբական Միացյալ Էմիրություններ,Обьедененные Арабские Эмираты,false
+788,,Tunisia,Թունիս,Тунис,false
+792,TR,Turkey,Թուրքիա,Турция,false
+795,TM,Turkmenistan,Թուրքմենստան,Туркменистан,false
+796,,Turks and Caicos Islands,Տերկս և Կայկոս,Теркс и Кайкос,false
+798,,Tuvalu,Տուվալու,Тувалу,false
+800,,Uganda,Ուգանդա,Уганда,false
+804,UA,Ukraine,Ուկրաինա,Украина,false
+807,MK,North Macedonia,Հյուսիսային Մակեդոնիա,Северная Македония,false
+818,EG,Egypt,Եգիպտոս,Египет,false
+826,GB,United Kingdom,Միացյալ Թագավորություն,Соедененное Королевство,false
+830,,Channel Islands,Նորմանդյան կղզիներ,Нормандские Острова,false
+831,,Guernsey,Գերնսի,Гернси,false
+832,,Jersey,Ջերսի,Джерси,false
+833,,Isle of Man,Մեն կղզի,Остров Мен,false
+834,,"Tanzania, United Republic of",Տանզանիայի Միացյալ Հանրապետություն,"Танзания, Обьедененная Республика",false
+840,US,USA,ԱՄՆ,США,false
+850,VG,United States Virgin Islands,Վիրջինյան Կղզիներ (ԱՄՆ),"Виргинские Острова, США",false
+854,,Burkina Faso,Բուրկինա Ֆասո,Буркина-Фасо,false
+858,UY,Uruguay,Ուրուգվայ,Уругвай,false
+860,UZ,Uzbekistan,ՈՒզբեկստան,Узбекистан,false
+862,,Venezuela,Վենեսուելա,Венесуэла,false
+876,,Wallis and Futuna Islands,Ուոլլիս և Ֆուտունա,Уоллис и Футуна,false
+882,,Samoa,Սամոա,Самоа,false
+887,,Yemen,Եմեն,Йемен,false
+891,,Serbia,Սերբիա,Сербия,false
+894,,Zambia,Զամբիա,Замбия,false
+997,,Individual,Ֆիզիկական անձինք,Физические лица,true
+998,,Unknown country,Անհայտ երկիր,Неизвестная страна,true
+999,ARTH,Nagorno-Karabakh,Լեռնային Ղարաբաղ,Нагорный Карабах,true
+1111,EU,EU countries not specified,"ԵՄ երկրներ, չնշված","Страны ЕС, не указанные",true
