@@ -1,0 +1,1513 @@
+{
+  "snapshot_version": 1,
+  "created_at": "2026-12-03T15:45:02.025456+00:00",
+  "source_database": {
+    "name": "arm_customs_stats.duckdb",
+    "duckdb_version": "v1.5.6",
+    "size_bytes": 679227392,
+    "sha256": "e267de969e23c49f892b0bff3cd3713564b5134b404b16928a98cf532289cb7e"
+  },
+  "database": {
+    "path": "arm_customs_stats.duckdb.zst",
+    "format": "zstd",
+    "level": 22,
+    "size_bytes": 97718761,
+    "sha256": "7605e24737813710cc866cd9bb31ccb2add087dfb03cf76c8ad49f33e15145b7"
+  },
+  "zstandard_library": "0.25.0",
+  "parquet_compression": "ZSTD",
+  "parquet_objects": [
+    {
+      "name": "declaration_method_share",
+      "kind": "table",
+      "path": "parquet/tables/declaration_method_share.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "source_row",
+          "type": "INTEGER"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "quarter",
+          "type": "INTEGER"
+        },
+        {
+          "name": "method",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "share_pct",
+          "type": "DOUBLE"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 64,
+        "sum_hash": "614423956509364897422",
+        "xor_hash": "13033692803376518962"
+      },
+      "size_bytes": 1836,
+      "sha256": "c690f934432ef04a96929cf1185c1dcbbec1e24c73e7609f14f4b9a8e2b9b502"
+    },
+    {
+      "name": "dim_context",
+      "kind": "table",
+      "path": "parquet/tables/dim_context.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "context_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "text_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "text_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "text_en",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 188193,
+        "sum_hash": "1733766302130736151803728",
+        "xor_hash": "9325368390458242748"
+      },
+      "size_bytes": 9624077,
+      "sha256": "b4a891f4d6ff870b3ad3183e063fc333ae88b36525512c824b11d1775b8a3112"
+    },
+    {
+      "name": "dim_context_label",
+      "kind": "table",
+      "path": "parquet/tables/dim_context_label.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "context_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sequence",
+          "type": "INTEGER"
+        },
+        {
+          "name": "label_id",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 784645,
+        "sum_hash": "7243329033666432046912575",
+        "xor_hash": "15813672044402378101"
+      },
+      "size_bytes": 4292759,
+      "sha256": "6384119bf0bcdb02e0f6383a31fc708fc920f32a9d8f719230c52ccc2421f484"
+    },
+    {
+      "name": "dim_country",
+      "kind": "table",
+      "path": "parquet/tables/dim_country.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "country_code",
+          "type": "INTEGER"
+        },
+        {
+          "name": "iso_alpha2",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "is_special",
+          "type": "BOOLEAN"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 254,
+        "sum_hash": "2248965723295732744592",
+        "xor_hash": "11021629404792375076"
+      },
+      "size_bytes": 8870,
+      "sha256": "9dc795ede7d1ff8579127491a88ebf682c92351338d2c1815f528d87f042e89d"
+    },
+    {
+      "name": "dim_country_alias",
+      "kind": "table",
+      "path": "parquet/tables/dim_country_alias.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "country_code",
+          "type": "INTEGER"
+        },
+        {
+          "name": "lang",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 3669,
+        "sum_hash": "33683132370116747208804",
+        "xor_hash": "9485515881926403330"
+      },
+      "size_bytes": 14603,
+      "sha256": "cba14fb599b7ca4a8934f968da54a0497367bbad9e3776b297c25ab51c6140f5"
+    },
+    {
+      "name": "dim_hs",
+      "kind": "table",
+      "path": "parquet/tables/dim_hs.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "hs_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "level",
+          "type": "INTEGER"
+        },
+        {
+          "name": "parent_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "section",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_ru",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 12526,
+        "sum_hash": "115883755033134454777627",
+        "xor_hash": "323528241778487203"
+      },
+      "size_bytes": 152062,
+      "sha256": "30e113a41bee95c475ce308d8c0190e44cfe90be5fc876622c4146e4ca3163b7"
+    },
+    {
+      "name": "dim_hs_section",
+      "kind": "table",
+      "path": "parquet/tables/dim_hs_section.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "section",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "section_no",
+          "type": "INTEGER"
+        },
+        {
+          "name": "name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_ru",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 21,
+        "sum_hash": "179408182150797796265",
+        "xor_hash": "13266179340092831105"
+      },
+      "size_bytes": 4159,
+      "sha256": "f5e514a8ad528cae2e3ce4aedfb7b355fb3c121e4c945598007dc4a2f645bd51"
+    },
+    {
+      "name": "dim_label",
+      "kind": "table",
+      "path": "parquet/tables/dim_label.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "label_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "text_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "text_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "text_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_lang",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "translation_method",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 84296,
+        "sum_hash": "775033393733133002438978",
+        "xor_hash": "4709648413792507130"
+      },
+      "size_bytes": 5512565,
+      "sha256": "4d46b18e597aa4eeaac4d27a10eace302391423afa6887f479f563222490d04c"
+    },
+    {
+      "name": "inspection_stat",
+      "kind": "table",
+      "path": "parquet/tables/inspection_stat.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "source_row",
+          "type": "INTEGER"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "quarter",
+          "type": "INTEGER"
+        },
+        {
+          "name": "inspection_cases",
+          "type": "INTEGER"
+        },
+        {
+          "name": "share_pct",
+          "type": "DOUBLE"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 34,
+        "sum_hash": "330714684946985150848",
+        "xor_hash": "1269909330864659570"
+      },
+      "size_bytes": 1404,
+      "sha256": "d540932fd9d30b5caf944c1321732b04f56693b3d5984e7bde17d51ba33d42aa"
+    },
+    {
+      "name": "meta_document_text",
+      "kind": "table",
+      "path": "parquet/tables/meta_document_text.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "page_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "text",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 616,
+        "sum_hash": "5277813139570158546275",
+        "xor_hash": "15894225215729033319"
+      },
+      "size_bytes": 686922,
+      "sha256": "847162a1525866fc2b22e415b602a31b2fef6ba440c1771483cf85536b0fa996"
+    },
+    {
+      "name": "meta_file",
+      "kind": "table",
+      "path": "parquet/tables/meta_file.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_path",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ext",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "detected_format",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "size_bytes",
+          "type": "BIGINT"
+        },
+        {
+          "name": "sha256",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "downloaded_at",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parse_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parse_error",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 798,
+        "sum_hash": "7265457105723902858071",
+        "xor_hash": "8481582602343764907"
+      },
+      "size_bytes": 65982,
+      "sha256": "3e1b899a6043ef6ca9fda6e32299e3a317806218bd0976cfccbdaea7bff044e1"
+    },
+    {
+      "name": "meta_item",
+      "kind": "table",
+      "path": "parquet/tables/meta_item.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "publication_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "type_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "title_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "title_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "title_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "desc_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "desc_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "desc_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "created_at",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "updated_at",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 809,
+        "sum_hash": "7498604729077031740214",
+        "xor_hash": "8603667248140011902"
+      },
+      "size_bytes": 29735,
+      "sha256": "fdfd526aa7a95225cbeb68659e0bea751485e3e793695e0ff1d456eb36546066"
+    },
+    {
+      "name": "meta_item_file",
+      "kind": "table",
+      "path": "parquet/tables/meta_item_file.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "lang",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 798,
+        "sum_hash": "7497694243614733041419",
+        "xor_hash": "10161588082700334777"
+      },
+      "size_bytes": 9414,
+      "sha256": "fdb9c205a31b37505911e442ad4487db65a07095a32c96cfa1246e155f03cf90"
+    },
+    {
+      "name": "meta_language",
+      "kind": "table",
+      "path": "parquet/tables/meta_language.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "lang",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "site_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_native",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 3,
+        "sum_hash": "21951898845594290179",
+        "xor_hash": "14722882560141807647"
+      },
+      "size_bytes": 694,
+      "sha256": "eb900b56f155520b1c2be20758485fcfcb0c469887795aa59098df5d6927f371"
+    },
+    {
+      "name": "meta_page",
+      "kind": "table",
+      "path": "parquet/tables/meta_page.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "lang",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fetched_at",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sha256",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "raw_file",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 3,
+        "sum_hash": "10928881665240381936",
+        "xor_hash": "10688360296756360774"
+      },
+      "size_bytes": 1555,
+      "sha256": "b8018b7bee8bd8eca99fa8f4e91eac87d53cefcf129c9028d7e42f11b412b999"
+    },
+    {
+      "name": "meta_publication",
+      "kind": "table",
+      "path": "parquet/tables/meta_publication.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "publication_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "type_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "department_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "date_label",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "is_archive",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "created_at",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "updated_at",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 112,
+        "sum_hash": "1063112887892278238910",
+        "xor_hash": "2322591245795247514"
+      },
+      "size_bytes": 3303,
+      "sha256": "1e05e88006c8e53b7d2f00222877ea6ed67cbf2d3a0120fbbfd45976936efa78"
+    },
+    {
+      "name": "meta_sheet",
+      "kind": "table",
+      "path": "parquet/tables/meta_sheet.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "sheet_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "n_rows",
+          "type": "INTEGER"
+        },
+        {
+          "name": "n_cols",
+          "type": "INTEGER"
+        },
+        {
+          "name": "n_cells",
+          "type": "INTEGER"
+        },
+        {
+          "name": "n_numeric_cells",
+          "type": "INTEGER"
+        },
+        {
+          "name": "n_observations",
+          "type": "INTEGER"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 1799,
+        "sum_hash": "16303878872790247131854",
+        "xor_hash": "12010917013472564956"
+      },
+      "size_bytes": 22565,
+      "sha256": "197a52cce19c4083a5042146eccb2c152cb8f8232851c6c040d2e75c0d7db907"
+    },
+    {
+      "name": "meta_type",
+      "kind": "table",
+      "path": "parquet/tables/meta_type.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "type_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "sequence",
+          "type": "INTEGER"
+        },
+        {
+          "name": "title_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "title_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "title_en",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 15,
+        "sum_hash": "166315959817499568566",
+        "xor_hash": "8749722087518141834"
+      },
+      "size_bytes": 3967,
+      "sha256": "08d70bd027f631e38483d03ac4ce2dab2588f7e474e5abfc18ebd08cb1b694ce"
+    },
+    {
+      "name": "observation",
+      "kind": "table",
+      "path": "parquet/tables/observation.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "observation_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "col_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "flow",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "measure",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hs_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "row_context_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "column_context_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "value_number",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "unit_hint",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 3588979,
+        "sum_hash": "33101968782093351040883002",
+        "xor_hash": "112053415459376056"
+      },
+      "size_bytes": 31674752,
+      "sha256": "e9c602b2ff427434ef70dbd6cc7990e407569d7680ec207ced0c83d01944c3a0"
+    },
+    {
+      "name": "qc_duplicate_inspection_period",
+      "kind": "table",
+      "path": "parquet/tables/qc_duplicate_inspection_period.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "quarter",
+          "type": "INTEGER"
+        },
+        {
+          "name": "n_rows",
+          "type": "BIGINT"
+        },
+        {
+          "name": "source_rows",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 1,
+        "sum_hash": "10257093459312902819",
+        "xor_hash": "10257093459312902819"
+      },
+      "size_bytes": 700,
+      "sha256": "eb8d07e5a757c9edac0c7900ad09116bfa54631ac484fb75b1d6809c36b50213"
+    },
+    {
+      "name": "qc_observation_without_context",
+      "kind": "table",
+      "path": "parquet/tables/qc_observation_without_context.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "n_observations",
+          "type": "BIGINT"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 0,
+        "sum_hash": null,
+        "xor_hash": null
+      },
+      "size_bytes": 153,
+      "sha256": "5863a86699cded2953a22ad779106c30e7a60e0dcf8746c970b2438a5fbe179c"
+    },
+    {
+      "name": "qc_pdf_without_tables",
+      "kind": "table",
+      "path": "parquet/tables/qc_pdf_without_tables.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "size_bytes",
+          "type": "BIGINT"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 2,
+        "sum_hash": "35673504124577664663",
+        "xor_hash": "1066718664333462631"
+      },
+      "size_bytes": 914,
+      "sha256": "8209ade76ca36f68ab41747241db7e7d24928d91901551da89beac4dcec1c45f"
+    },
+    {
+      "name": "qc_summary",
+      "kind": "table",
+      "path": "parquet/tables/qc_summary.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "check_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "n_issues",
+          "type": "BIGINT"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [
+        {
+          "column": "n_issues",
+          "from": "HUGEINT",
+          "to": "BIGINT"
+        }
+      ],
+      "fingerprint": {
+        "rows": 7,
+        "sum_hash": "50029553579028681408",
+        "xor_hash": "7259409410694259514"
+      },
+      "size_bytes": 723,
+      "sha256": "06d1249d87671e03776be03b976d4198cf487cc6717fe558a14ab84b9157c9a4"
+    },
+    {
+      "name": "qc_untranslated_label",
+      "kind": "table",
+      "path": "parquet/tables/qc_untranslated_label.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "label_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_text",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_lang",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "translation_method",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "context_count",
+          "type": "BIGINT"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 0,
+        "sum_hash": null,
+        "xor_hash": null
+      },
+      "size_bytes": 206,
+      "sha256": "478c135b9eb9920b2fdf08001eb8a752784899bab142d135094ec6886a8b667a"
+    },
+    {
+      "name": "raw_html_cell",
+      "kind": "table",
+      "path": "parquet/tables/raw_html_cell.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "table_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "col_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "rowspan",
+          "type": "INTEGER"
+        },
+        {
+          "name": "colspan",
+          "type": "INTEGER"
+        },
+        {
+          "name": "text_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "value_number",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "label_id",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 422,
+        "sum_hash": "3883166344989520892539",
+        "xor_hash": "7279101557188524763"
+      },
+      "size_bytes": 5980,
+      "sha256": "3f3a352223f44c0dbec5236fb02e2a6f61ba1e1b882eb7c4fb1d3c25f001df0a"
+    },
+    {
+      "name": "raw_table_cell",
+      "kind": "table",
+      "path": "parquet/tables/raw_table_cell.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "col_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "text_raw",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "text_clean",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "value_number",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "value_bool",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "cell_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "formula",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "label_id",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 6980123,
+        "sum_hash": "64381104569470078608394123",
+        "xor_hash": "17443590525058443405"
+      },
+      "size_bytes": 45146683,
+      "sha256": "e49071659ba4da3625e5d350739745074bbf163b8e4e5228a95e292b75713144"
+    },
+    {
+      "name": "trade_facilitation_note",
+      "kind": "table",
+      "path": "parquet/tables/trade_facilitation_note.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "month",
+          "type": "INTEGER"
+        },
+        {
+          "name": "note_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "note_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "note_en",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 69,
+        "sum_hash": "615884029865259092746",
+        "xor_hash": "7867655651247557342"
+      },
+      "size_bytes": 5045,
+      "sha256": "70f4d3432f2fbafa4e3914a0e621f9d13d6d74777caed50382a150c20ecabf6d"
+    },
+    {
+      "name": "v_declaration_method_share",
+      "kind": "view",
+      "path": "parquet/views/v_declaration_method_share.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "source_row",
+          "type": "INTEGER"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "quarter",
+          "type": "INTEGER"
+        },
+        {
+          "name": "method",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "share_pct",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "publication_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "method_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "method_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "method_en",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 64,
+        "sum_hash": "636622687778422029364",
+        "xor_hash": "9643648623482197346"
+      },
+      "size_bytes": 3500,
+      "sha256": "ad783346f198d8d287ee2a3f31048302f911caf3f5f4f1b95f2d3a158d7d68f8"
+    },
+    {
+      "name": "v_inspection_stat",
+      "kind": "view",
+      "path": "parquet/views/v_inspection_stat.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "source_row",
+          "type": "INTEGER"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "quarter",
+          "type": "INTEGER"
+        },
+        {
+          "name": "inspection_cases",
+          "type": "INTEGER"
+        },
+        {
+          "name": "share_pct",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "publication_year",
+          "type": "INTEGER"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 34,
+        "sum_hash": "313739433490928957433",
+        "xor_hash": "11395748128768046809"
+      },
+      "size_bytes": 1613,
+      "sha256": "34bbed99a901b135f2fdc8d381409b03425bf0bd1df86418c4a42fcf57c81e9d"
+    },
+    {
+      "name": "v_label_translation_coverage",
+      "kind": "view",
+      "path": "parquet/views/v_label_translation_coverage.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "labels",
+          "type": "BIGINT"
+        },
+        {
+          "name": "hy",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ru",
+          "type": "BIGINT"
+        },
+        {
+          "name": "en",
+          "type": "BIGINT"
+        },
+        {
+          "name": "ru_pct",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "en_pct",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "proper_name_labels",
+          "type": "BIGINT"
+        },
+        {
+          "name": "source_only_labels",
+          "type": "BIGINT"
+        },
+        {
+          "name": "untranslated_labels",
+          "type": "BIGINT"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 1,
+        "sum_hash": "14647183181696959613",
+        "xor_hash": "14647183181696959613"
+      },
+      "size_bytes": 1348,
+      "sha256": "85d69adf8ec2aadddb11fcadc00cc1e31e3bde78da99445dafd6a722af00461c"
+    },
+    {
+      "name": "v_observation",
+      "kind": "view",
+      "path": "parquet/views/v_observation.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "observation_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "type_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "type_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "item_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "item_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "item_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "publication_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "flow",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "flow_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "flow_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "flow_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "measure",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hs_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hs_name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hs_name_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hs_name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "col_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "row_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "row_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "column_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "column_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "column_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "value_number",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "unit_hint",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_url",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 3588979,
+        "sum_hash": "33104288070787943135351900",
+        "xor_hash": "13513401125283377058"
+      },
+      "size_bytes": 60415279,
+      "sha256": "3ccea407bd7c153d3837a3bc9e07c98cd3859a5eb90688ab722a7ac86af5f1bf"
+    },
+    {
+      "name": "v_sources",
+      "kind": "view",
+      "path": "parquet/views/v_sources.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "type_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "type_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "type_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "publication_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "is_archive",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "item_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "item_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "item_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "file_lang",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ext",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "size_bytes",
+          "type": "BIGINT"
+        },
+        {
+          "name": "sha256",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parse_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "url",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 822,
+        "sum_hash": "7454939915545272195178",
+        "xor_hash": "6981935168185484034"
+      },
+      "size_bytes": 73290,
+      "sha256": "f31b46bf715f158235786d46e578e219388861d4bc96f4cf12403a3dd2f5950f"
+    }
+  ],
+  "total_parquet_bytes": 157766658,
+  "validation": {
+    "parquet": "schema, row count and order-independent row-hash fingerprint matched after documented portability casts",
+    "core_rows": {
+      "meta_file": 798,
+      "raw_table_cell": 6980123,
+      "observation": 3588979
+    },
+    "duckdb_roundtrip": "decompressed SHA-256 matched and DuckDB opened the restored database"
+  }
+}

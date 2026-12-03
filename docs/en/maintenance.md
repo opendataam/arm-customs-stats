@@ -14,6 +14,7 @@ make build
 make docs
 make notebooks
 make verify
+make snapshot
 make lint
 ```
 
@@ -26,18 +27,14 @@ source merely because its layout changed: `meta_file.parse_status` and `qc_summa
 make all
 ```
 
-This runs `catalog → fetch → build → docs → notebooks → verify`. `catalog` archives all three page and API language versions and
+This runs `catalog → fetch → build → docs → notebooks → verify → snapshot`. `catalog` archives all three page and API language versions and
 rewrites `data/catalog/`; `fetch` downloads only missing files. To force every HTTP download, run
 `.venv/bin/python -m arm_customs_stats fetch --force` instead.
 
-Before publishing an update, review changes to the versioned manifests and reference files. Raw documents and DuckDB
-are ignored by git, so a long-term release process should retain both alongside the manifest snapshot. A practical
-release bundle is:
-
-- `data/arm_customs_stats.duckdb`;
-- `data/raw/` with pages, API JSON and source documents;
-- `data/catalog/`, `data/reference/`, code and documentation;
-- SHA-256 checksums of the release files.
+Before publishing an update, review changes to the versioned manifests, reference files and `data/snapshot/`. Raw documents
+and the uncompressed working DuckDB are ignored by git; the compressed database, Parquet files and snapshot manifest are
+versioned. Every file must remain below GitHub's 100 MiB per-file limit. Commit the regenerated snapshot with the code.
+For long-term archiving, additionally retain `data/raw/` with pages, API JSON and source documents, plus SHA-256 checksums.
 
 ## New years and sections
 

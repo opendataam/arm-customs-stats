@@ -14,6 +14,9 @@ def main() -> None:
     sub.add_parser("build")
     sub.add_parser("translate")
     sub.add_parser("docs")
+    sub.add_parser("snapshot")
+    decompress = sub.add_parser("decompress")
+    decompress.add_argument("--force", action="store_true")
     sub.add_parser("verify")
     args = parser.parse_args()
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -32,6 +35,12 @@ def main() -> None:
     elif args.command == "docs":
         from .docs import generate
         generate()
+    elif args.command == "snapshot":
+        from .snapshot import create_snapshot
+        create_snapshot()
+    elif args.command == "decompress":
+        from .snapshot import decompress_database
+        decompress_database(force=args.force)
     elif args.command == "verify":
         from .verify import verify
         verify()

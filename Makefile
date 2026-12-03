@@ -3,11 +3,11 @@ PY ?= $(if $(wildcard $(VENV)/bin/python),$(VENV)/bin/python,python3)
 UV := $(shell command -v uv 2>/dev/null)
 RUN = PYTHONPATH=src $(PY) -m arm_customs_stats
 
-.PHONY: help install all catalog fetch build translate docs notebooks notebook-templates lab verify lint clean
+.PHONY: help install all catalog fetch build translate docs notebooks notebook-templates lab snapshot decompress verify lint clean
 
 help:
 	@echo "make install   create $(VENV) and install development and notebook dependencies"
-	@echo "make all       catalog -> fetch -> build -> docs -> notebooks -> verify"
+	@echo "make all       catalog -> fetch -> build -> docs -> notebooks -> verify -> snapshot"
 	@echo "make catalog  save the three site language versions and build data/catalog"
 	@echo "make fetch    download every source document to data/raw/files"
 	@echo "make build    rebuild data/arm_customs_stats.duckdb from local raw data"
@@ -16,6 +16,8 @@ help:
 	@echo "make notebooks execute all three language notebooks and save outputs"
 	@echo "make notebook-templates regenerate notebook templates from scripts/generate_notebooks.py"
 	@echo "make lab      open JupyterLab with the repository documentation"
+	@echo "make snapshot export all tables/views to Parquet and compress DuckDB with Zstandard"
+	@echo "make decompress restore the working DuckDB from the compressed snapshot"
 	@echo "make verify    run database and documentation quality gates"
 	@echo "make lint     run ruff"
 
@@ -28,7 +30,7 @@ else
 	$(VENV)/bin/python -m pip install -e '.[dev,notebook]'
 endif
 
-all: catalog fetch build docs notebooks verify
+all: catalog fetch build docs notebooks verify snapshot
 
 catalog:
 	$(RUN) catalog
@@ -53,6 +55,12 @@ notebook-templates:
 
 lab:
 	$(VENV)/bin/jupyter lab --config scripts/jupyter_lab_config.py docs
+
+snapshot:
+	$(RUN) snapshot
+
+decompress:
+	$(RUN) decompress
 
 verify:
 	$(RUN) verify

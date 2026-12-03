@@ -14,7 +14,7 @@ provenance and quality checks are kept separately.
 
 ```bash
 make install   # project-local .venv; Python 3.10+
-make all       # catalog -> download -> DuckDB -> generated docs -> verification
+make all       # catalog -> download -> DuckDB -> docs/notebooks -> verification -> portable snapshot
 ```
 
 For an offline rebuild of the downloaded snapshot:
@@ -49,6 +49,41 @@ rows = con.execute("""
 
 `make translate` refreshes dictionaries in an existing database without reparsing all documents. A full `make build`
 remains the reproducibility check.
+
+## Portable Parquet and Zstandard snapshots
+
+```bash
+make snapshot
+```
+
+The command atomically creates `data/snapshot/` containing:
+
+- `parquet/tables/*.parquet` and `parquet/views/*.parquet` — every DuckDB table and view, with Parquet-level Zstandard
+  compression;
+- `arm_customs_stats.duckdb.zst` — the complete DuckDB file compressed with Zstandard level 22;
+- `manifest.json` — schemas, row counts, data fingerprints, sizes and SHA-256 hashes for every artifact.
+
+Parquet files can be queried directly without restoring the database:
+
+```sql
+SELECT item_id, year, row_en, column_en, value_number, unit_hint
+FROM 'data/snapshot/parquet/views/v_observation.parquet'
+WHERE hs_code = '7108' AND year = 2025
+LIMIT 20;
+```
+
+The working database remains `data/arm_customs_stats.duckdb`. To restore it when the file is absent, run
+`make decompress`. DuckDB does not open `.duckdb.zst` directly. To replace an existing generated database explicitly:
+
+```bash
+.venv/bin/python -m arm_customs_stats decompress --force
+```
+
+Snapshot creation verifies every Parquet schema, row count and data fingerprint, then decompresses the archive, checks
+its SHA-256 and opens the restored DuckDB. Existing snapshots remain untouched if creation fails. The uncompressed working
+database and raw downloads are ignored by git. The compressed database, Parquet files and manifest in `data/snapshot/`
+are versioned so GitHub contains the portable dataset. Each file stays below GitHub's 100 MiB per-file limit; commit the
+regenerated snapshot together with the code.
 
 ## Jupyter notebooks
 
@@ -130,7 +165,8 @@ units and overlapping sheets. Select an `item_id`, inspect its contexts and unit
 │   ├── catalog/                   versioned source manifests and SHA-256 values
 │   ├── reference/                 local trilingual country/HS references and curated labels
 │   ├── raw/                       downloaded snapshot (ignored by git, required offline)
-│   └── arm_customs_stats.duckdb   generated database (ignored by git)
+│   ├── arm_customs_stats.duckdb   generated working database (ignored by git)
+│   └── snapshot/                  versioned Parquet, compressed DuckDB and manifest
 └── docs/
     ├── en/, hy/, ru/              documentation, generated inventories and examples.ipynb
     └── data_dictionary.md         generated table/column dictionary and row counts

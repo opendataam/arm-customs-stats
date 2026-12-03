@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Atomic portable snapshots containing every DuckDB table and view as Zstandard-compressed Parquet, a compressed
+  `.duckdb.zst` database, and a manifest with schemas, row counts, data fingerprints, file sizes and SHA-256 hashes.
+- Reproducible `make snapshot` and `make decompress` commands with Parquet equivalence checks and verified DuckDB
+  decompression round trips.
+
+### Changed
+
+- Version the Zstandard-compressed DuckDB and Parquet snapshot in GitHub while keeping the uncompressed working database
+  and raw downloads ignored. Zstandard level 22 keeps the compressed database below GitHub's 100 MiB per-file limit.
+
 ## [0.1.0] - 2026-12-03
 
 ### Added

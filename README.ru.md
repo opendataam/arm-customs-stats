@@ -14,7 +14,7 @@
 
 ```bash
 make install   # локальная .venv; Python 3.10+
-make all       # каталог -> загрузка -> DuckDB -> документация -> проверка
+make all       # каталог -> загрузка -> DuckDB -> документация/тетрадки -> проверка -> переносимый снимок
 ```
 
 Автономная пересборка уже скачанного снимка:
@@ -49,6 +49,41 @@ rows = con.execute("""
 
 `make translate` обновляет словари в готовой базе без повторного разбора документов. Полный `make build` остаётся
 проверкой воспроизводимости.
+
+## Переносимые снимки Parquet и Zstandard
+
+```bash
+make snapshot
+```
+
+Команда атомарно создаёт `data/snapshot/`:
+
+- `parquet/tables/*.parquet` и `parquet/views/*.parquet` — все таблицы и представления DuckDB с внутренним
+  Zstandard-сжатием Parquet;
+- `arm_customs_stats.duckdb.zst` — полный файл DuckDB, сжатый Zstandard уровня 22;
+- `manifest.json` — схемы, число строк, контрольные отпечатки данных, размеры и SHA-256 всех артефактов.
+
+Parquet можно запрашивать напрямую без восстановления базы:
+
+```sql
+SELECT item_id, year, row_ru, column_ru, value_number, unit_hint
+FROM 'data/snapshot/parquet/views/v_observation.parquet'
+WHERE hs_code = '7108' AND year = 2025
+LIMIT 20;
+```
+
+Рабочая база остаётся `data/arm_customs_stats.duckdb`. Если файл отсутствует, восстановить её можно командой
+`make decompress`. DuckDB не открывает `.duckdb.zst` напрямую. Для явной замены существующей созданной базы:
+
+```bash
+.venv/bin/python -m arm_customs_stats decompress --force
+```
+
+При создании снимка проверяются схема, число строк и отпечаток данных каждого Parquet-файла. Затем архив распаковывается,
+его SHA-256 сверяется, а восстановленная база открывается через DuckDB. При ошибке прежний снимок не изменяется. Несжатая
+рабочая база и первичные загрузки исключены из git. Сжатая база, Parquet-файлы и манифест в `data/snapshot/` версионируются,
+чтобы GitHub содержал переносимый набор данных. Каждый файл остаётся меньше лимита GitHub 100 МиБ; обновлённый снимок
+нужно коммитить вместе с кодом.
 
 ## Тетрадки Jupyter
 
@@ -130,7 +165,8 @@ make lab           # JupyterLab с корнем в репозитории; от�
 │   ├── catalog/                   версионируемые манифесты и SHA-256
 │   ├── reference/                 справочники стран/ТН ВЭД и курируемые подписи
 │   ├── raw/                       скачанный снимок (не в git, нужен автономно)
-│   └── arm_customs_stats.duckdb   созданная база (не в git)
+│   ├── arm_customs_stats.duckdb   созданная рабочая база (не в git)
+│   └── snapshot/                  версионируемые Parquet, сжатая DuckDB и манифест
 └── docs/
     ├── en/, hy/, ru/              документация, перечни и examples.ipynb
     └── data_dictionary.md         колонки и число строк всех объектов

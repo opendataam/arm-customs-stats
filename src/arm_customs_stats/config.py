@@ -8,6 +8,11 @@ PAGES_DIR = RAW_DIR / "pages"
 API_DIR = RAW_DIR / "api"
 FILES_DIR = RAW_DIR / "files"
 DUCKDB_PATH = DATA_DIR / "arm_customs_stats.duckdb"
+SNAPSHOT_DIR = DATA_DIR / "snapshot"
+PARQUET_DIR = SNAPSHOT_DIR / "parquet"
+COMPRESSED_DUCKDB_PATH = SNAPSHOT_DIR / "arm_customs_stats.duckdb.zst"
+SNAPSHOT_MANIFEST = SNAPSHOT_DIR / "manifest.json"
+ZSTD_LEVEL = 22
 DOCS_DIR = ROOT / "docs"
 
 BASE_URL = "https://src.am"
