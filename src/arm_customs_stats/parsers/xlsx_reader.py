@@ -39,6 +39,17 @@ def index_to_col(number: int) -> str:
     return result
 
 
+def parse_range(reference: str) -> tuple[int, int, int, int]:
+    first, _, last = reference.partition(":")
+    start = _REF_RE.fullmatch(first)
+    end = _REF_RE.fullmatch(last or first)
+    if not start or not end:
+        raise ValueError(f"Invalid cell range: {reference}")
+    row_start, row_end = sorted((int(start.group(2)), int(end.group(2))))
+    col_start, col_end = sorted((col_to_index(start.group(1)), col_to_index(end.group(1))))
+    return row_start, row_end, col_start, col_end
+
+
 class Workbook:
     def __init__(self, path: str | Path):
         self.path = Path(path)
@@ -72,6 +83,33 @@ class Workbook:
             if not target.startswith("xl/"):
                 target = "xl/" + target
             result.append((sheet.get("name"), target, sheet.get("state") or "visible"))
+        return result
+
+    def merged_cells(self, sheet_name: str) -> set[tuple[int, int, int, int]]:
+        target = next(target for name, target, _ in self.sheets if name == sheet_name)
+        result = set()
+        with self._zip.open(target) as stream:
+            in_row = False
+            for event, element in etree.iterparse(stream, events=("start", "end")):
+                if element.tag == _M + "row":
+                    if event == "start":
+                        in_row = True
+                    else:
+                        in_row = False
+                        element.clear()
+                        parent = element.getparent()
+                        while element.getprevious() is not None:
+                            del parent[0]
+                elif event == "end" and element.tag == _M + "mergeCell":
+                    if element.get("ref"):
+                        result.add(parse_range(element.get("ref")))
+                    element.clear()
+                elif event == "end" and not in_row:
+                    element.clear()
+                    parent = element.getparent()
+                    if parent is not None:
+                        while element.getprevious() is not None:
+                            del parent[0]
         return result
 
     def iter_cells(self, sheet_name: str):

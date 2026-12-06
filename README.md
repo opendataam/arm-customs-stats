@@ -24,8 +24,13 @@ make fetch     # verify cached files, download only missing documents
 make build
 make docs
 make verify
+make test
 make lint
 ```
+
+`make install` uses the hash-pinned `requirements.lock`; update it with `make lock` after dependency changes. `make build`
+checks every source file against the catalogued size and SHA-256 before parsing. Run `make reference` to refresh Russian
+HS names from official EEC PDFs and update their provenance manifest.
 
 The result is **`data/arm_customs_stats.duckdb`**. Open it with any DuckDB client:
 

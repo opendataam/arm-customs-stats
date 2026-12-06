@@ -64,11 +64,10 @@ the URL remains unchanged. Source timestamps and collection timestamps are kept 
 |---|---:|---|
 | legacy `.xls` (OLE) | 581 | read with `xlrd`; non-empty cells and values are preserved |
 | Office Open XML (`.xlsx`, `.docx`) | 191 | worksheets are streamed from XML; DOCX text is extracted |
-| PDF | 26 | text is extracted with `pypdf`; ruled tables are extracted with `pdfplumber` |
+| PDF | 26 | text and ruled tables are extracted with `pdfplumber`, with spatial de-duplication of repeated characters |
 
 Many older workbooks and PDFs contain **ARMSCII-8**, not Unicode Armenian. Their original strings are retained in
-`raw_table_cell.text_raw`; normalized Unicode is in `text_clean`. The decoder also repairs the four-times-repeated
-characters present in some PDF headers. The original documents are never modified. Thirteen Russian-language workbooks
+`raw_table_cell.text_raw`; normalized Unicode is in `text_clean`. The decoder handles legacy encodings. PDF extraction additionally removes spatially repeated characters and retains table groups of different widths. The original documents are never modified. Thirteen Russian-language workbooks
 use a Windows-1251 text layer rather than ARMSCII; `file_links.json` supplies the file language so the build selects the
 correct decoder. For example, `òîííà` is restored as `тонна`, not interpreted as Armenian.
 
@@ -102,8 +101,16 @@ silently replaced with the Armenian text.
 
 `data/reference/dim_country.csv`, `dim_country_alias.csv`, `dim_hs.csv` and `dim_hs_section.csv` are local, reproducible snapshots exported from
 the `arm-ext-trade` project. Their ultimate source is the Statistical Committee of Armenia (Armstat). The reference
-snapshot is dated 5 November 2026 and was exported on 3 December 2026. The build does not require the sibling
+snapshot is dated 5 November 2026 and was exported on 3 December 2026. Russian HS4/HS10 names were refreshed from
+[official EEC CN FEA PDFs](https://eec.eaeunion.org/comission/department/catr/ett/) on 6 December 2026; URLs, SHA-256
+hashes and extraction counts are in `data/reference/eec_tnved_manifest.json`. The build does not require the sibling
 repository or its DuckDB file.
+
+The current EEC edition has 12,872 Russian HS10 names and omits 1,136 historical codes present in the Armstat snapshot.
+No official full English or Armenian HS10 list was published at the EEC language URLs. `v_observation` therefore uses an
+exact name when available and otherwise explicitly inherits the parent HS4 name; `hs_name_hy_level`, `hs_name_ru_level`
+and `hs_name_en_level` distinguish inherited names from exact HS10 names. Chapter 93 EN/HY names use the repository's
+reviewed source-label translations.
 
 CN FEA codes are strings: leading zeroes matter (`0102`, not `102`). Country codes are integers in the Armstat
 reference. Reference names support lookup and translation; they do not overwrite source labels.

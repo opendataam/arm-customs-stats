@@ -15,11 +15,15 @@ make docs
 make notebooks
 make verify
 make snapshot
+make test
 make lint
 ```
 
-`make build` is offline after the documents have been downloaded. It always creates a new database. Do not delete a
-source merely because its layout changed: `meta_file.parse_status` and `qc_summary` are the audit trail.
+`make install` uses the hash-pinned `requirements.lock`; regenerate it after dependency changes with `make lock` (requires
+`uv`). `make build` is offline after the documents have been downloaded. It validates every cached file against the
+catalogued size and SHA-256 before parsing and always creates a new database. Do not delete a source merely because its
+layout changed: `meta_file.parse_status` and `qc_summary` are the audit trail. Run `make reference` only when refreshing
+the HS reference from the official EEC PDFs is intended; it updates the reference CSV files and their URL/hash manifest.
 
 ## Collect a new website snapshot
 
@@ -27,7 +31,7 @@ source merely because its layout changed: `meta_file.parse_status` and `qc_summa
 make all
 ```
 
-This runs `catalog → fetch → build → docs → notebooks → verify → snapshot`. `catalog` archives all three page and API language versions and
+This runs `catalog → fetch → build → docs → notebooks → verify → test → lint → snapshot`. `catalog` archives all three page and API language versions and
 rewrites `data/catalog/`; `fetch` downloads only missing files. To force every HTTP download, run
 `.venv/bin/python -m arm_customs_stats fetch --force` instead.
 
@@ -35,6 +39,15 @@ Before publishing an update, review changes to the versioned manifests, referenc
 and the uncompressed working DuckDB are ignored by git; the compressed database, Parquet files and snapshot manifest are
 versioned. Every file must remain below GitHub's 100 MiB per-file limit. Commit the regenerated snapshot with the code.
 For long-term archiving, additionally retain `data/raw/` with pages, API JSON and source documents, plus SHA-256 checksums.
+
+## Release
+
+Update `pyproject.toml` and `CHANGELOG.md`, regenerate the data dictionary, execute the notebooks and create the portable
+snapshot. Before tagging, require `make verify`, `make test` and `make lint` to pass and verify every Parquet object and
+DuckDB hash against `data/snapshot/manifest.json`. Commit the code, reference files, documentation and snapshot together,
+then push the branch and an annotated `vX.Y.Z` tag. Create the GitHub release with `gh release create`, attaching
+`data/snapshot/arm_customs_stats.duckdb.zst`, `data/snapshot/manifest.json` and a ZIP of `data/snapshot/parquet/`.
+Document data-migration consequences and remaining source warnings in the release notes.
 
 ## New years and sections
 
@@ -73,6 +86,7 @@ Russian or English field: missing values are intentional quality signals.
 - HTML-specific typed tables are in `parsers/inline.py`.
 - Schema, views and quality checks are in `sql/`; generated documentation must not be edited manually.
 
-After a parser change, compare row counts and representative known values against the previous database, then inspect
-`qc_observation_without_context`. Preserve raw coordinates when changing observation logic so existing provenance joins
-remain valid.
+After a parser change, run `make test`, compare row counts and representative known values against the previous database,
+then inspect `qc_observation_without_context`, `qc_identifier_observation`, `qc_country_column_context`,
+`qc_bilingual_comparison` and `qc_attribute_coverage`. Preserve raw coordinates when changing observation logic so existing
+provenance joins remain valid.

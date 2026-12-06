@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
@@ -29,6 +29,7 @@ class SourceSheet:
     index: int
     state: str
     cells: list[SourceCell]
+    merged_cells: set[tuple[int, int, int, int]] = field(default_factory=set)
 
 
 def make_cell(row: int, col: int, value, formula: str | None = None, lang: str = "hy") -> SourceCell:
@@ -41,7 +42,7 @@ def make_cell(row: int, col: int, value, formula: str | None = None, lang: str =
 
 
 def read_xls(path: Path, lang: str = "hy") -> list[SourceSheet]:
-    workbook = xlrd.open_workbook(path, on_demand=True)
+    workbook = xlrd.open_workbook(path, on_demand=True, formatting_info=True)
     result = []
     for index, name in enumerate(workbook.sheet_names()):
         sheet = workbook.sheet_by_index(index)
@@ -57,7 +58,8 @@ def read_xls(path: Path, lang: str = "hy") -> list[SourceSheet]:
                 elif cell.ctype == xlrd.XL_CELL_ERROR:
                     value = xlrd.error_text_from_code.get(value, str(value))
                 cells.append(make_cell(row + 1, col + 1, value, lang=lang))
-        result.append(SourceSheet(name, index, "visible", cells))
+        merged = {(rlo + 1, rhi, clo + 1, chi) for rlo, rhi, clo, chi in sheet.merged_cells}
+        result.append(SourceSheet(name, index, "visible", cells, merged))
         workbook.unload_sheet(index)
     return result
 
@@ -67,7 +69,7 @@ def read_xlsx(path: Path, lang: str = "hy") -> list[SourceSheet]:
     with Workbook(path) as workbook:
         for index, (name, _, state) in enumerate(workbook.sheets):
             cells = [make_cell(cell.row, cell.col, cell.value, cell.formula, lang) for cell in workbook.iter_cells(name)]
-            result.append(SourceSheet(name, index, state, cells))
+            result.append(SourceSheet(name, index, state, cells, workbook.merged_cells(name)))
     return result
 
 
@@ -79,6 +81,7 @@ def read_spreadsheet_xml(path: Path, lang: str = "hy") -> list[SourceSheet]:
         sheet = table.getparent()
         name = sheet.get("{urn:schemas-microsoft-com:office:spreadsheet}Name") or f"Sheet{sheet_index + 1}"
         cells = []
+        merged = set()
         row_num = 0
         for row in table.xpath("./ss:Row", namespaces=ns):
             row_index = row.get("{urn:schemas-microsoft-com:office:spreadsheet}Index")
@@ -87,6 +90,10 @@ def read_spreadsheet_xml(path: Path, lang: str = "hy") -> list[SourceSheet]:
             for cell in row.xpath("./ss:Cell", namespaces=ns):
                 col_index = cell.get("{urn:schemas-microsoft-com:office:spreadsheet}Index")
                 col_num = int(col_index) if col_index else col_num + 1
+                merge_across = int(cell.get("{urn:schemas-microsoft-com:office:spreadsheet}MergeAcross") or 0)
+                merge_down = int(cell.get("{urn:schemas-microsoft-com:office:spreadsheet}MergeDown") or 0)
+                if merge_across or merge_down:
+                    merged.add((row_num, row_num + merge_down, col_num, col_num + merge_across))
                 data = cell.find("ss:Data", ns)
                 if data is None:
                     continue
@@ -95,7 +102,7 @@ def read_spreadsheet_xml(path: Path, lang: str = "hy") -> list[SourceSheet]:
                 value = float(raw) if data_type == "Number" else raw
                 formula = cell.get("{urn:schemas-microsoft-com:office:spreadsheet}Formula")
                 cells.append(make_cell(row_num, col_num, value, formula, lang))
-        result.append(SourceSheet(name, sheet_index, "visible", cells))
+        result.append(SourceSheet(name, sheet_index, "visible", cells, merged))
     return result
 
 

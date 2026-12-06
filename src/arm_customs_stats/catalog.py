@@ -87,7 +87,7 @@ def crawl(client: Client | None = None) -> dict:
     old_files = {r["file_id"]: r for r in read_json(config.CATALOG_DIR / "files.json", [])}
     file_rows = []
     for fid, rec in sorted(files.items()):
-        for key in ("size_bytes", "sha256", "downloaded_at", "detected_format"):
+        for key in ("size_bytes", "sha256", "downloaded_at", "detected_format", "previous_sha256", "content_changed"):
             if key in old_files.get(fid, {}):
                 rec[key] = old_files[fid][key]
         file_rows.append(rec)

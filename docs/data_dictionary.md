@@ -4,7 +4,7 @@ Generated from the DuckDB catalog by `make docs`; do not edit by hand.
 
 ## `declaration_method_share`
 
-table; **64 rows**.
+table; **70 rows**.
 
 HTML section 10: percentage of declarations submitted by self-declaration and through a customs broker.
 
@@ -19,7 +19,7 @@ HTML section 10: percentage of declarations submitted by self-declaration and th
 
 ## `dim_context`
 
-table; **188,193 rows**.
+table; **187,730 rows**.
 
 Ordered combination of labels describing the row or column of an observation.
 
@@ -32,7 +32,7 @@ Ordered combination of labels describing the row or column of an observation.
 
 ## `dim_context_label`
 
-table; **784,645 rows**.
+table; **783,650 rows**.
 
 Atomic labels making up each row or column context.
 
@@ -72,7 +72,7 @@ All country-name spellings collected by arm-ext-trade, used to resolve aliases t
 
 ## `dim_hs`
 
-table; **12,526 rows**.
+table; **15,365 rows**.
 
 Trilingual 2-, 4- and 10-digit CN FEA reference exported from arm-ext-trade; codes are zero-padded strings.
 
@@ -102,7 +102,7 @@ Sections I-XXI of the CN FEA in three languages.
 
 ## `dim_label`
 
-table; **84,296 rows**.
+table; **84,467 rows**.
 
 Unique source labels with curated or reference-based Armenian, Russian and English names.
 
@@ -117,7 +117,7 @@ Unique source labels with curated or reference-based Armenian, Russian and Engli
 
 ## `inspection_stat`
 
-table; **34 rows**.
+table; **35 rows**.
 
 HTML section 11: product inspection cases and their share of all cases. Duplicate source rows are retained with distinct source_row keys.
 
@@ -239,9 +239,9 @@ A current or archive publication group on the source website. date_label is the 
 
 ## `meta_sheet`
 
-table; **1,799 rows**.
+table; **1,817 rows**.
 
-Every worksheet of every successfully parsed Excel workbook.
+Every worksheet of every successfully parsed Excel workbook or extracted PDF table page, including merged-cell ranges used for header inference.
 
 | column | type | description |
 |---|---|---|
@@ -271,7 +271,7 @@ Fifteen thematic sections of the source page; titles are supplied by the website
 
 ## `observation`
 
-table; **3,588,979 rows**.
+table; **3,532,397 rows**.
 
 Numeric measure cells from all parsed workbooks and PDF tables, excluding detected identifiers and period headers. year, flow, measure and hs_code are populated when safely inferred; contexts preserve the full source semantics.
 
@@ -283,14 +283,87 @@ Numeric measure cells from all parsed workbooks and PDF tables, excluding detect
 | `row_num` | INTEGER |  |
 | `col_num` | INTEGER |  |
 | `item_id` | INTEGER |  |
-| `year` | INTEGER |  |
-| `flow` | VARCHAR | export \| import \| mutual \| total; inferred from Armenian row/column labels. |
+| `year` | INTEGER | Inferred from period headers or numeric first-column year cells, with a single explicit publication-title year as fallback. Text product codes are not years. Historical periods outside the title are retained; NULL when ambiguous. |
+| `flow` | VARCHAR | export \| import \| mutual \| total; inferred from row/column labels, unambiguous sheet headings and the thematic publication direction. |
 | `measure` | VARCHAR | quantity \| value \| weight \| share \| importer_count; NULL when the source meaning is ambiguous. |
-| `hs_code` | VARCHAR | Zero-padded CN FEA code detected in an identifier column of the same row. |
+| `hs_code` | VARCHAR | Zero-padded CN FEA code detected in an identifier column of the same row; three-digit numeric legacy codes are padded to four digits. |
 | `row_context_id` | VARCHAR |  |
 | `column_context_id` | VARCHAR |  |
 | `value_number` | DOUBLE |  |
-| `unit_hint` | VARCHAR |  |
+| `unit_hint` | VARCHAR | Source unit label applicable to the observation column or row; NULL when multiple source units cannot be assigned unambiguously. |
+
+## `qc_attribute_coverage`
+
+table; **12 rows**.
+
+Observed and missing heuristic attributes by thematic section; NULL means unknown, not zero.
+
+| column | type | description |
+|---|---|---|
+| `type_id` | INTEGER |  |
+| `observations` | BIGINT |  |
+| `null_year` | BIGINT |  |
+| `null_flow` | BIGINT |  |
+| `null_measure` | BIGINT |  |
+| `null_unit` | BIGINT |  |
+| `null_hs_code` | BIGINT |  |
+| `null_year_pct` | DOUBLE |  |
+| `null_flow_pct` | DOUBLE |  |
+| `null_measure_pct` | DOUBLE |  |
+
+## `qc_bilingual_comparison`
+
+table; **13 rows**.
+
+ARM/RU pairs: raw numeric content versus normalized observation counts and sums; mismatches are source or extraction warnings.
+
+| column | type | description |
+|---|---|---|
+| `item_id` | INTEGER |  |
+| `hy_file_id` | VARCHAR |  |
+| `ru_file_id` | VARCHAR |  |
+| `raw_cells_hy` | BIGINT |  |
+| `raw_cells_ru` | BIGINT |  |
+| `raw_sum_hy` | DOUBLE |  |
+| `raw_sum_ru` | DOUBLE |  |
+| `obs_count_hy` | BIGINT |  |
+| `obs_count_ru` | BIGINT |  |
+| `obs_sum_hy` | DOUBLE |  |
+| `obs_sum_ru` | DOUBLE |  |
+| `source_matches` | BOOLEAN |  |
+| `observations_match` | BOOLEAN |  |
+
+## `qc_country_column_context`
+
+table; **0 rows**.
+
+Country-commodity observations whose column context contains a row-section country; expected to be empty.
+
+| column | type | description |
+|---|---|---|
+| `observation_id` | BIGINT |  |
+| `type_id` | INTEGER |  |
+| `item_id` | INTEGER |  |
+| `file_id` | VARCHAR |  |
+| `sheet_index` | INTEGER |  |
+| `row_num` | INTEGER |  |
+| `col_num` | INTEGER |  |
+| `column_context` | VARCHAR |  |
+| `country_in_column` | VARCHAR |  |
+
+## `qc_declaration_sum`
+
+table; **0 rows**.
+
+Declaration quarters that do not contain two methods summing to 100% within source rounding tolerance.
+
+| column | type | description |
+|---|---|---|
+| `item_id` | INTEGER |  |
+| `year` | INTEGER |  |
+| `quarter` | INTEGER |  |
+| `n_methods` | BIGINT |  |
+| `total_pct` | DOUBLE |  |
 
 ## `qc_duplicate_inspection_period`
 
@@ -305,6 +378,157 @@ Repeated year/quarter rows in the source HTML; source_row distinguishes the reta
 | `quarter` | INTEGER |  |
 | `n_rows` | BIGINT |  |
 | `source_rows` | VARCHAR |  |
+
+## `qc_granularity_outlier`
+
+table; **1 rows**.
+
+Section 7 publications with an exceptional observation count and potentially different declaration-level granularity.
+
+| column | type | description |
+|---|---|---|
+| `type_id` | INTEGER |  |
+| `publication_year` | INTEGER |  |
+| `item_id` | INTEGER |  |
+| `title_en` | VARCHAR |  |
+| `observations` | BIGINT |  |
+| `median_observations` | DOUBLE |  |
+| `ratio_to_median` | DOUBLE |  |
+
+## `qc_hs_code_shape`
+
+table; **2 rows**.
+
+Non-standard observation code lengths outside the internal product list in section 7.
+
+| column | type | description |
+|---|---|---|
+| `hs_code` | VARCHAR |  |
+| `digits` | BIGINT |  |
+| `observations` | BIGINT |  |
+| `items` | BIGINT |  |
+| `type_id` | INTEGER |  |
+
+## `qc_hs_name_gap`
+
+table; **2 rows**.
+
+Codes for which neither an exact nor an explicitly inherited parent HS name is available in v_observation.
+
+| column | type | description |
+|---|---|---|
+| `hs_code` | VARCHAR |  |
+| `observations` | BIGINT |  |
+| `items` | BIGINT |  |
+| `code_level` | INTEGER |  |
+| `name_hy_level` | INTEGER |  |
+| `name_ru_level` | INTEGER |  |
+| `name_en_level` | INTEGER |  |
+
+## `qc_hs_reference_gap`
+
+table; **4 rows**.
+
+Observation codes absent from dim_hs, including source-specific and historical codes requiring review.
+
+| column | type | description |
+|---|---|---|
+| `hs_code` | VARCHAR |  |
+| `observations` | BIGINT |  |
+| `items` | BIGINT |  |
+| `type_id` | INTEGER |  |
+| `example_item_id` | INTEGER |  |
+
+## `qc_html_invalid_value`
+
+table; **0 rows**.
+
+Non-finite, missing, negative or otherwise invalid values in typed HTML tables.
+
+| column | type | description |
+|---|---|---|
+| `dataset` | VARCHAR |  |
+| `item_id` | INTEGER |  |
+| `source_row` | INTEGER |  |
+| `field` | VARCHAR |  |
+| `value_number` | DOUBLE |  |
+
+## `qc_html_row`
+
+table; **140 rows**.
+
+Audit of quarterly HTML rows and monthly trade-facilitation notes, including raw text and parsing status. A FAIL means the row was not silently dropped.
+
+| column | type | description |
+|---|---|---|
+| `type_id` | INTEGER |  |
+| `item_id` | INTEGER |  |
+| `source_row` | INTEGER |  |
+| `year` | INTEGER |  |
+| `quarter` | INTEGER |  |
+| `status` | VARCHAR |  |
+| `reason` | VARCHAR |  |
+| `raw_values` | VARCHAR |  |
+
+## `qc_html_value_mismatch`
+
+table; **0 rows**.
+
+Typed HTML values not found in raw_html_cell at the same item and source row.
+
+| column | type | description |
+|---|---|---|
+| `dataset` | VARCHAR |  |
+| `item_id` | INTEGER |  |
+| `source_row` | INTEGER |  |
+| `value_number` | DOUBLE |  |
+
+## `qc_identifier_observation`
+
+table; **0 rows**.
+
+Numeric cells that still look like source identifiers copied into observations; expected to be empty after parsing fixes.
+
+| column | type | description |
+|---|---|---|
+| `observation_id` | BIGINT |  |
+| `type_id` | INTEGER |  |
+| `item_id` | INTEGER |  |
+| `file_id` | VARCHAR |  |
+| `sheet_index` | INTEGER |  |
+| `row_num` | INTEGER |  |
+| `col_num` | INTEGER |  |
+| `value_number` | DOUBLE |  |
+| `row_context` | VARCHAR |  |
+
+## `qc_inferred_year_outside_publication`
+
+table; **0 rows**.
+
+Inferred years outside publication_year +/- 1 that conflict with title years and lack a supporting source header, explicit Armenian year label or first-column period cell. Historical periods are retained.
+
+| column | type | description |
+|---|---|---|
+| `observation_id` | BIGINT |  |
+| `item_id` | INTEGER |  |
+| `year` | INTEGER |  |
+| `publication_year` | INTEGER |  |
+| `file_id` | VARCHAR |  |
+| `sheet_index` | INTEGER |  |
+| `row_num` | INTEGER |  |
+| `col_num` | INTEGER |  |
+
+## `qc_monthly_source_gap`
+
+table; **4 rows**.
+
+Missing monthly source items in established complete-year series: section 7 from 2019 and section 8 from 2023.
+
+| column | type | description |
+|---|---|---|
+| `type_id` | INTEGER |  |
+| `publication_year` | INTEGER |  |
+| `month_num` | BIGINT |  |
 
 ## `qc_observation_without_context`
 
@@ -332,7 +556,7 @@ PDF documents for which no table was extracted; methodological prose PDFs are ex
 
 ## `qc_summary`
 
-table; **7 rows**.
+table; **23 rows**.
 
 Build quality gates. FAIL requires correction; WARN describes a source limitation or a known source anomaly.
 
@@ -376,7 +600,7 @@ Cells of tables embedded in the source website, including rowspan and colspan.
 
 ## `raw_table_cell`
 
-table; **6,980,123 rows**.
+table; **6,980,522 rows**.
 
 Lossless value-level copy of every non-empty Excel or extracted PDF table cell. text_raw preserves legacy ARMSCII text; text_clean is normalized Unicode.
 
@@ -396,7 +620,7 @@ Lossless value-level copy of every non-empty Excel or extracted PDF table cell. 
 
 ## `trade_facilitation_note`
 
-table; **69 rows**.
+table; **70 rows**.
 
 HTML section 12: monthly notes explaining whether the averaged trade-facilitation indicators were reported.
 
@@ -411,7 +635,7 @@ HTML section 12: monthly notes explaining whether the averaged trade-facilitatio
 
 ## `v_declaration_method_share`
 
-view; **64 rows**.
+view; **70 rows**.
 
 Declaration-method percentages with method names in Armenian, Russian and English.
 
@@ -424,13 +648,14 @@ Declaration-method percentages with method names in Armenian, Russian and Englis
 | `method` | VARCHAR |  |
 | `share_pct` | DOUBLE |  |
 | `publication_year` | INTEGER |  |
+| `source_url` | VARCHAR |  |
 | `method_hy` | VARCHAR |  |
 | `method_ru` | VARCHAR |  |
 | `method_en` | VARCHAR |  |
 
 ## `v_inspection_stat`
 
-view; **34 rows**.
+view; **35 rows**.
 
 Inspection counts and shares; publication_year identifies the website edition.
 
@@ -443,6 +668,7 @@ Inspection counts and shares; publication_year identifies the website edition.
 | `inspection_cases` | INTEGER |  |
 | `share_pct` | DOUBLE |  |
 | `publication_year` | INTEGER |  |
+| `source_url` | VARCHAR |  |
 
 ## `v_label_translation_coverage`
 
@@ -464,9 +690,9 @@ Number and percentage of atomic source labels translated into each language.
 
 ## `v_observation`
 
-view; **3,588,979 rows**.
+view; **3,532,397 rows**.
 
-Main trilingual view of every numeric workbook observation with its source and row/column context.
+Main trilingual view of numeric observations with file language, source URL and row/column context. HS names use exact codes when available, otherwise the parent HS4 name; hs_name_*_level records the name level.
 
 | column | type | description |
 |---|---|---|
@@ -481,6 +707,7 @@ Main trilingual view of every numeric workbook observation with its source and r
 | `item_en` | VARCHAR |  |
 | `publication_year` | INTEGER |  |
 | `file_id` | VARCHAR |  |
+| `file_lang` | VARCHAR |  |
 | `year` | INTEGER |  |
 | `flow` | VARCHAR |  |
 | `flow_hy` | VARCHAR |  |
@@ -488,9 +715,13 @@ Main trilingual view of every numeric workbook observation with its source and r
 | `flow_en` | VARCHAR |  |
 | `measure` | VARCHAR |  |
 | `hs_code` | VARCHAR |  |
+| `hs_code_level` | INTEGER |  |
 | `hs_name_hy` | VARCHAR |  |
 | `hs_name_ru` | VARCHAR |  |
 | `hs_name_en` | VARCHAR |  |
+| `hs_name_hy_level` | INTEGER |  |
+| `hs_name_ru_level` | INTEGER |  |
+| `hs_name_en_level` | INTEGER |  |
 | `sheet_name` | VARCHAR |  |
 | `row_num` | INTEGER |  |
 | `col_num` | INTEGER |  |

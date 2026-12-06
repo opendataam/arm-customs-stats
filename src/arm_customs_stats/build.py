@@ -9,14 +9,14 @@ import duckdb
 
 from . import config
 from .db import insert
-from .parsers.context import extract_observations, parse_number
+from .parsers.context import extract_observations, parse_integer, parse_number
 from .parsers.documents import read_document, read_pdf_tables
 from .parsers.excel import read_workbook
 from .parsers.html_tables import html_cells
 from .parsers.inline import parse_notes, parse_quarterly
 from .translations import Translator, detect_lang, norm
 from .translations_store import apply_translations
-from .utils import raw_file_path, read_json
+from .utils import raw_file_path, read_json, sha256_file
 
 log = logging.getLogger(__name__)
 
@@ -70,6 +70,13 @@ class Registry:
         log.info("labels=%d contexts=%d", len(labels), len(contexts))
 
 
+def validate_raw_file(record: dict, path: Path) -> None:
+    if record.get("size_bytes") is not None and path.stat().st_size != record["size_bytes"]:
+        raise ValueError(f"size mismatch for {record['file_id']}: catalog={record['size_bytes']}, actual={path.stat().st_size}")
+    if record.get("sha256") and sha256_file(path) != record["sha256"]:
+        raise ValueError(f"SHA-256 mismatch for {record['file_id']}")
+
+
 def _year(value) -> int | None:
     match = re.search(r"(?:19|20)\d\d", str(value or ""))
     return int(match.group()) if match else None
@@ -89,6 +96,7 @@ def _metadata(con, registry: Registry) -> tuple[list[dict], dict[int, dict], dic
     ])
     insert(con, "meta_page", read_json(config.CATALOG_DIR / "pages.json", []))
     types = read_json(config.CATALOG_DIR / "types.json", [])
+    type_by_id = {row["id"]: row for row in types}
     insert(con, "meta_type", [{"type_id": row["id"], "sequence": row.get("sequence"), "title_hy": row.get("title_am"), "title_ru": row.get("title_ru"), "title_en": row.get("title_en")} for row in types])
     publications = read_json(config.CATALOG_DIR / "publications.json", [])
     insert(con, "meta_publication", [{"publication_id": row["id"], "type_id": row["type_id"], "department_id": int(row["department_id"]) if row.get("department_id") else None, "date_label": str(row.get("date")) if row.get("date") is not None else None, "year": _year(row.get("date")), "is_archive": str(row.get("is_archive")) == "1", "created_at": row.get("created_at"), "updated_at": row.get("updated_at")} for row in publications])
@@ -97,7 +105,12 @@ def _metadata(con, registry: Registry) -> tuple[list[dict], dict[int, dict], dic
     item_rows = []
     for row in items:
         title_hy = row.get("title_hy")
-        _translated_hy, translated_ru, translated_en, _ = registry.translator.translate(title_hy, "hy") if title_hy else (None, None, None, "")
+        html_type = type_by_id[row["type_id"]] if not title_hy and row["type_id"] in (10, 11, 12) else None
+        if html_type:
+            title_hy = html_type.get("title_am")
+            translated_ru, translated_en = html_type.get("title_ru"), html_type.get("title_en")
+        else:
+            _translated_hy, translated_ru, translated_en, _ = registry.translator.translate(title_hy, "hy") if title_hy else (None, None, None, "")
         item_rows.append({"item_id": row["id"], "publication_id": row["publication_id"], "type_id": row["type_id"], "title_hy": title_hy, "title_ru": row.get("title_ru") or translated_ru, "title_en": row.get("title_en") or translated_en, "desc_hy": row.get("desc_hy"), "desc_ru": row.get("desc_ru"), "desc_en": row.get("desc_en"), "created_at": row.get("created_at"), "updated_at": row.get("updated_at")})
     insert(con, "meta_item", item_rows)
     links = read_json(config.CATALOG_DIR / "file_links.json", [])
@@ -108,20 +121,25 @@ def _metadata(con, registry: Registry) -> tuple[list[dict], dict[int, dict], dic
 
 
 def _html(con, items: list[dict], publications: dict[int, dict], registry: Registry) -> None:
-    raw, quarterly, notes = [], [], []
+    raw, quarterly, notes, audit = [], [], [], []
     for item in items:
         markup = item.get("desc_hy")
         if not markup:
             continue
         for cell in html_cells(markup):
             parsed = parse_number(cell["text"])
+            if item["type_id"] == 11 and parsed is not None:
+                integer_value = parse_integer(cell["text"])
+                if integer_value is not None:
+                    parsed = (float(integer_value), None)
             raw.append({"item_id": item["id"], **cell, "text_hy": cell["text"], "value_number": parsed[0] if parsed else None, "label_id": registry(cell["text"])})
         year = _year(publications[item["publication_id"]].get("date"))
         if item["type_id"] in (10, 11):
-            quarterly.extend(parse_quarterly(item, year))
+            quarterly.extend(parse_quarterly(item, year, audit))
         elif item["type_id"] == 12:
-            notes.extend(parse_notes(item, year, registry.translator))
+            notes.extend(parse_notes(item, year, registry.translator, audit))
     insert(con, "raw_html_cell", raw)
+    insert(con, "qc_html_row", audit)
     insert(con, "declaration_method_share", [row for row in quarterly if "method" in row])
     insert(con, "inspection_stat", [row for row in quarterly if "inspection_cases" in row])
     insert(con, "trade_facilitation_note", notes)
@@ -137,7 +155,8 @@ def _table_data(con, record: dict, sheets, item_id: int, registry: Registry, sta
         for row in parsed:
             observation_id += 1
             row["year"] = row["year"] or default_year
-            row["flow"] = row["flow"] or default_flow
+            if default_flow and row["flow"] in (None, "total"):
+                row["flow"] = default_flow
             observations.append({"observation_id": observation_id, "file_id": record["file_id"], "sheet_index": sheet.index, "item_id": item_id, **row})
         sheet_rows.append({"file_id": record["file_id"], "sheet_index": sheet.index, "sheet_name": sheet.name, "state": sheet.state, "n_rows": max((c.row for c in sheet.cells), default=0), "n_cols": max((c.col for c in sheet.cells), default=0), "n_cells": len(sheet.cells), "n_numeric_cells": sum(c.value_number is not None for c in sheet.cells), "n_observations": len(parsed)})
     insert(con, "meta_sheet", sheet_rows)
@@ -149,6 +168,14 @@ def build() -> Path:
     missing = [row["file_id"] for row in files if not raw_file_path(row).exists()]
     if missing:
         raise SystemExit(f"{len(missing)} source files are missing: run the fetch command first")
+    integrity_errors = []
+    for record in files:
+        try:
+            validate_raw_file(record, raw_file_path(record))
+        except ValueError as exc:
+            integrity_errors.append(str(exc))
+    if integrity_errors:
+        raise SystemExit(f"{len(integrity_errors)} source files failed integrity checks; run fetch --force or restore the catalogued files:\n" + "\n".join(integrity_errors[:20]))
     translator = Translator()
     registry = Registry(translator)
     temporary = config.DATA_DIR / "arm_customs_stats.building.duckdb"
@@ -177,8 +204,18 @@ def build() -> Path:
                         sheets = read_workbook(path, record["detected_format"], lang)
                     item = item_by_id[file_to_item[record["file_id"]]]
                     title_years = set(re.findall(r"(?:19|20)\d\d", item.get("title_hy") or ""))
-                    default_year = int(title_years.pop()) if len(title_years) == 1 and item["type_id"] != 9 else None
-                    default_flow = "import" if item["type_id"] in (7, 8, 101) else None
+                    default_year = next(iter(title_years)) if len(title_years) == 1 and item["type_id"] != 9 else None
+                    if item["type_id"] == 4:
+                        default_flow = "export"
+                    elif item["type_id"] in (5, 7, 8, 101):
+                        default_flow = "import"
+                    elif item["type_id"] == 13:
+                        title = (item.get("title_hy") or "").casefold()
+                        is_export = "արտահանման" in title
+                        is_import = "ներմուծման" in title
+                        default_flow = "export" if is_export and not is_import else "import" if is_import and not is_export else None
+                    else:
+                        default_flow = None
                     parsed_observations, observation_id = _table_data(con, record, sheets, item["id"], registry, observation_id, default_year, default_flow)
                     observations.extend(parsed_observations)
                     record["parse_status"] = "parsed"

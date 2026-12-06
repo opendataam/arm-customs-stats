@@ -47,14 +47,16 @@ def _apply_hs_context_translations(con: duckdb.DuckDBPyConnection) -> None:
         WITH candidates AS (
             SELECT l.label_id
             FROM dim_label l JOIN raw_table_cell c USING (label_id)
-            WHERE l.translation_method = 'untranslated' AND l.source_lang = 'ru' AND length(l.text_ru) >= 20
-            GROUP BY l.label_id HAVING min(c.col_num) = 2 AND max(c.col_num) = 2
+            WHERE l.source_lang = 'ru' AND length(l.text_ru) >= 3
+              AND (l.text_hy IS NULL OR l.text_en IS NULL)
+              AND l.translation_method IN ('untranslated', 'arm-ext-trade reference', 'arm-ext-trade normalized match')
+            GROUP BY l.label_id HAVING min(c.col_num) = max(c.col_num) AND max(c.col_num) <= 3
         ), possible AS (
             SELECT c.label_id, h.name_hy, h.name_en
             FROM candidates c
             JOIN dim_context_label cl ON cl.label_id = c.label_id
             JOIN observation o ON o.row_context_id = cl.context_id
-            JOIN dim_hs h ON h.hs_code = o.hs_code
+            JOIN dim_hs h ON h.hs_code = CASE WHEN length(o.hs_code) = 2 THEN o.hs_code ELSE left(o.hs_code, 4) END AND length(o.hs_code) >= 2
             WHERE h.name_hy IS NOT NULL AND h.name_en IS NOT NULL
         )
         SELECT label_id, any_value(name_hy) AS name_hy, any_value(name_en) AS name_en
@@ -72,16 +74,18 @@ def _apply_hs_context_translations(con: duckdb.DuckDBPyConnection) -> None:
         WITH candidates AS (
             SELECT l.label_id
             FROM dim_label l JOIN raw_table_cell c USING (label_id)
-            WHERE l.translation_method = 'untranslated' AND l.source_lang = 'hy'
+            WHERE l.source_lang = 'hy'
+              AND (l.text_ru IS NULL OR l.text_en IS NULL)
+              AND l.translation_method IN ('untranslated', 'arm-ext-trade reference', 'arm-ext-trade normalized match')
               AND length(l.text_hy) >= 8
               AND NOT regexp_matches(l.text_hy, '(?i)^([0-9]|հազ|կգ|տոննա|հատ|քմ|խմ|լիտր|զույգ)')
-            GROUP BY l.label_id HAVING min(c.col_num) = 2 AND max(c.col_num) = 2
+            GROUP BY l.label_id HAVING min(c.col_num) = max(c.col_num) AND max(c.col_num) <= 3
         ), possible AS (
             SELECT c.label_id, h.name_ru, h.name_en
             FROM candidates c
             JOIN dim_context_label cl ON cl.label_id = c.label_id
             JOIN observation o ON o.row_context_id = cl.context_id
-            JOIN dim_hs h ON h.hs_code = o.hs_code
+            JOIN dim_hs h ON h.hs_code = CASE WHEN length(o.hs_code) = 2 THEN o.hs_code ELSE left(o.hs_code, 4) END AND length(o.hs_code) >= 2
             WHERE h.name_ru IS NOT NULL AND h.name_en IS NOT NULL
         )
         SELECT label_id, any_value(name_ru) AS name_ru, any_value(name_en) AS name_en
@@ -170,14 +174,20 @@ def apply_translations(con: duckdb.DuckDBPyConnection, translator: Translator) -
 
 def refresh_items_and_notes(con: duckdb.DuckDBPyConnection, translator: Translator) -> None:
     items = read_json(config.CATALOG_DIR / "items.json", [])
+    type_titles = {type_id: (hy, ru, en) for type_id, hy, ru, en in con.execute("SELECT type_id, title_hy, title_ru, title_en FROM meta_type").fetchall()}
     updates = []
     for row in items:
         title = row.get("title_hy")
+        official_ru, official_en = row.get("title_ru"), row.get("title_en")
+        if not title and row["type_id"] in (10, 11, 12):
+            title, type_ru, type_en = type_titles[row["type_id"]]
+            official_ru = official_ru or type_ru
+            official_en = official_en or type_en
         if not title:
             continue
         _, translated_ru, translated_en, _ = translator.translate(title, "hy")
-        updates.append((row.get("title_ru") or translated_ru, row.get("title_en") or translated_en, row["id"]))
-    con.executemany("UPDATE meta_item SET title_ru = ?, title_en = ? WHERE item_id = ?", updates)
+        updates.append((title, official_ru or translated_ru, official_en or translated_en, row["id"]))
+    con.executemany("UPDATE meta_item SET title_hy = ?, title_ru = ?, title_en = ? WHERE item_id = ?", updates)
     notes = con.execute("SELECT item_id, month, note_hy FROM trade_facilitation_note").fetchall()
     note_updates = []
     for item_id, month, note_hy in notes:
@@ -187,7 +197,12 @@ def refresh_items_and_notes(con: duckdb.DuckDBPyConnection, translator: Translat
 
 
 def refresh_qc(con: duckdb.DuckDBPyConnection) -> None:
-    for table in ("qc_summary", "qc_observation_without_context", "qc_duplicate_inspection_period", "qc_pdf_without_tables", "qc_untranslated_label"):
+    for table in (
+        "qc_summary", "qc_granularity_outlier", "qc_monthly_source_gap", "qc_bilingual_comparison", "qc_hs_name_gap",
+        "qc_hs_code_shape", "qc_hs_reference_gap", "qc_attribute_coverage", "qc_country_column_context", "qc_identifier_observation",
+        "qc_observation_without_context", "qc_inferred_year_outside_publication", "qc_declaration_sum", "qc_html_invalid_value",
+        "qc_html_value_mismatch", "qc_duplicate_inspection_period", "qc_pdf_without_tables", "qc_untranslated_label",
+    ):
         con.execute(f"DROP TABLE IF EXISTS {table}")
     con.execute((config.ROOT / "sql" / "qc.sql").read_text(encoding="utf-8"))
 
@@ -201,6 +216,7 @@ def refresh_database_translations() -> None:
         translator = Translator()
         apply_translations(con, translator)
         refresh_items_and_notes(con, translator)
+        con.execute((config.ROOT / "sql" / "views.sql").read_text(encoding="utf-8"))
         refresh_qc(con)
         con.execute("COMMIT")
     except Exception:

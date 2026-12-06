@@ -134,6 +134,9 @@ def create_snapshot() -> dict:
         con = duckdb.connect(str(config.DUCKDB_PATH), read_only=True)
         con.execute("PRAGMA threads=4")
         try:
+            failed = con.execute("SELECT check_name FROM qc_summary WHERE status = 'FAIL'").fetchall()
+            if failed:
+                raise RuntimeError("cannot publish a snapshot with failed quality checks: " + ", ".join(row[0] for row in failed))
             objects = _export_parquet(con, temporary)
             core_rows = {
                 table: con.execute(f"SELECT count(*) FROM {_identifier(table)}").fetchone()[0]

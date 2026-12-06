@@ -24,8 +24,13 @@ make fetch     # проверить имеющиеся файлы, скачат�
 make build
 make docs
 make verify
+make test
 make lint
 ```
+
+`make install` использует `requirements.lock` с зафиксированными хешами; после изменения зависимостей выполните `make lock`.
+`make build` проверяет размер и SHA-256 каждого исходного файла по каталогу. `make reference` обновляет русские HS-названия
+из официальных PDF ЕЭК и manifest происхождения.
 
 Результат — **`data/arm_customs_stats.duckdb`**. Его можно открыть любым клиентом DuckDB:
 

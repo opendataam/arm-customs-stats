@@ -1,1 +1,5 @@
 Trilingual country, country-alias and CN FEA reference tables exported from arm-ext-trade (source: Statistical Committee of Armenia, Armstat). Snapshot: 2026-11-05. Export date: 2026-12-03.
+
+Russian HS4/HS10 names were refreshed from the official EEC CN FEA PDFs on 2026-12-06. Source: https://eec.eaeunion.org/comission/department/catr/ett/. URLs, SHA-256 hashes and extraction counts are in eec_tnved_manifest.json; cached PDFs live under data/raw/reference/eec_tnved and are refreshed by `make reference`.
+
+The current EEC edition supplies 12,872 Russian HS10 names. It does not contain 1,136 historical HS10 codes present in the Armstat snapshot; those codes and the lack of an official full English/Armenian HS10 list are recorded in the manifest. v_observation uses an exact name where available and otherwise explicitly inherits the HS4 parent name, exposing hs_name_hy_level, hs_name_ru_level and hs_name_en_level. Chapter 93 EN/HY names are curated from the repository's reviewed source-label translations.

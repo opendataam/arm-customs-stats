@@ -85,7 +85,7 @@ CREATE TABLE meta_sheet (
     n_observations INTEGER,
     PRIMARY KEY (file_id, sheet_index)
 );
-COMMENT ON TABLE meta_sheet IS 'Every worksheet of every successfully parsed Excel workbook.';
+COMMENT ON TABLE meta_sheet IS 'Every worksheet of every successfully parsed Excel workbook or extracted PDF table page, including merged-cell ranges used for header inference.';
 
 CREATE TABLE meta_document_text (
     file_id VARCHAR NOT NULL,
@@ -207,9 +207,11 @@ CREATE TABLE observation (
     UNIQUE (file_id, sheet_index, row_num, col_num)
 );
 COMMENT ON TABLE observation IS 'Numeric measure cells from all parsed workbooks and PDF tables, excluding detected identifiers and period headers. year, flow, measure and hs_code are populated when safely inferred; contexts preserve the full source semantics.';
-COMMENT ON COLUMN observation.flow IS 'export | import | mutual | total; inferred from Armenian row/column labels.';
+COMMENT ON COLUMN observation.flow IS 'export | import | mutual | total; inferred from row/column labels, unambiguous sheet headings and the thematic publication direction.';
 COMMENT ON COLUMN observation.measure IS 'quantity | value | weight | share | importer_count; NULL when the source meaning is ambiguous.';
-COMMENT ON COLUMN observation.hs_code IS 'Zero-padded CN FEA code detected in an identifier column of the same row.';
+COMMENT ON COLUMN observation.year IS 'Inferred from period headers or numeric first-column year cells, with a single explicit publication-title year as fallback. Text product codes are not years. Historical periods outside the title are retained; NULL when ambiguous.';
+COMMENT ON COLUMN observation.hs_code IS 'Zero-padded CN FEA code detected in an identifier column of the same row; three-digit numeric legacy codes are padded to four digits.';
+COMMENT ON COLUMN observation.unit_hint IS 'Source unit label applicable to the observation column or row; NULL when multiple source units cannot be assigned unambiguously.';
 
 CREATE TABLE declaration_method_share (
     item_id INTEGER NOT NULL,
@@ -243,3 +245,16 @@ CREATE TABLE trade_facilitation_note (
     PRIMARY KEY (item_id, month)
 );
 COMMENT ON TABLE trade_facilitation_note IS 'HTML section 12: monthly notes explaining whether the averaged trade-facilitation indicators were reported.';
+
+CREATE TABLE qc_html_row (
+    type_id INTEGER NOT NULL,
+    item_id INTEGER NOT NULL,
+    source_row INTEGER NOT NULL,
+    year INTEGER,
+    quarter INTEGER,
+    status VARCHAR NOT NULL,
+    reason VARCHAR,
+    raw_values VARCHAR,
+    PRIMARY KEY (type_id, item_id, source_row)
+);
+COMMENT ON TABLE qc_html_row IS 'Audit of quarterly HTML rows and monthly trade-facilitation notes, including raw text and parsing status. A FAIL means the row was not silently dropped.';

@@ -1,21 +1,45 @@
 from __future__ import annotations
 
+import math
 import zipfile
+from collections import defaultdict
 from pathlib import Path
 
 import pdfplumber
 from lxml import etree
-from pypdf import PdfReader
 
 from .armsccii import decode_text
 from .excel import SourceCell, SourceSheet, make_cell
 
+_PDF_DUPLICATE_TOLERANCE = 0.5
+
+
+def _deduplicate_page(page):
+    buckets = defaultdict(list)
+
+    def unique(obj):
+        if obj.get("object_type") != "char":
+            return True
+        x, y = obj["x0"], obj["top"]
+        bx, by = math.floor(x / _PDF_DUPLICATE_TOLERANCE), math.floor(y / _PDF_DUPLICATE_TOLERANCE)
+        base = (obj["text"], obj.get("fontname"), round(obj.get("size", 0), 2))
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for old_x, old_y in buckets.get((base, bx + dx, by + dy), []):
+                    if abs(x - old_x) <= _PDF_DUPLICATE_TOLERANCE and abs(y - old_y) <= _PDF_DUPLICATE_TOLERANCE:
+                        return False
+        buckets[(base, bx, by)].append((x, y))
+        return True
+
+    return page.filter(unique)
+
 
 def read_pdf(path: Path, lang: str = "hy") -> list[tuple[int, str]]:
     pages = []
-    for index, page in enumerate(PdfReader(path).pages, 1):
-        text = page.extract_text() or ""
-        pages.append((index, "\n".join(decode_text(line, lang) or "" for line in text.splitlines())))
+    with pdfplumber.open(path) as pdf:
+        for index, page in enumerate(pdf.pages, 1):
+            text = _deduplicate_page(page).extract_text() or ""
+            pages.append((index, "\n".join(decode_text(line, lang) or "" for line in text.splitlines())))
     return pages
 
 
@@ -23,21 +47,25 @@ def read_pdf_tables(path: Path, lang: str = "hy") -> list[SourceSheet]:
     result = []
     with pdfplumber.open(path) as pdf:
         for page_num, page in enumerate(pdf.pages, 1):
-            tables = [table for table in page.extract_tables() if table and max(len(row) for row in table) > 1]
+            clean_page = _deduplicate_page(page)
+            tables = [table for table in clean_page.extract_tables() if table and max(len(row) for row in table) > 1]
             if not tables:
                 continue
-            width = max(max(len(row) for row in table) for table in tables)
-            cells: list[SourceCell] = []
-            row_num = 0
+            groups = {}
             for table in tables:
-                if max(len(row) for row in table) != width:
-                    continue
-                for row in table:
-                    row_num += 1
-                    for col_num, value in enumerate(row, 1):
-                        if value is not None and str(value).strip():
-                            cells.append(make_cell(row_num, col_num, str(value), lang=lang))
-            result.append(SourceSheet(f"page_{page_num:04d}", len(result), "visible", cells))
+                width = max(len(row) for row in table)
+                groups.setdefault(width, []).append(table)
+            for group_num, (width, grouped_tables) in enumerate(groups.items(), 1):
+                cells: list[SourceCell] = []
+                row_num = 0
+                for table in grouped_tables:
+                    for row in table:
+                        row_num += 1
+                        for col_num, value in enumerate(row, 1):
+                            if value is not None and str(value).strip():
+                                cells.append(make_cell(row_num, col_num, str(value), lang=lang))
+                sheet_name = f"page_{page_num:04d}" if len(groups) == 1 else f"page_{page_num:04d}_table_{group_num}"
+                result.append(SourceSheet(sheet_name, len(result), "visible", cells))
     return result
 
 

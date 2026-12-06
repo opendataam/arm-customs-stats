@@ -24,8 +24,13 @@ make fetch     # ստուգել առկա ֆայլերը, ներբեռնել մի
 make build
 make docs
 make verify
+make test
 make lint
 ```
+
+`make install`-ը օգտագործում է `requirements.lock`՝ ամրագրված գումարներով։ Կախվածությունները փոփոխելուց հետո կատարեք `make lock`։
+`make build`-ը ստուգում է յուրաքանչյուր սկզբնական ֆայլի չափն ու SHA-256 գումարը կատալոգի համաձայն։ `make reference`-ը թարմացնում է
+HS ռուսերեն անվանումները ԵԷՏՄ պաշտոնական PDF-ներից և ծագման մանիֆեստը։
 
 Արդյունքը **`data/arm_customs_stats.duckdb`** ֆայլն է, որը կարելի է բացել DuckDB-ի ցանկացած հաճախորդով՝
 

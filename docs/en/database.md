@@ -99,6 +99,11 @@ These are translation and lookup aids. A source label that differs from a refere
 | `v_sources` | all documents and HTML-only items, including metadata and URL |
 | `v_label_translation_coverage` | total label counts and language coverage |
 
+`v_observation` includes `file_lang` for distinguishing parallel ARM/RU editions. HS names come from the exact code when
+available and otherwise from the parent HS4 position; inspect `hs_name_hy_level`, `hs_name_ru_level` and
+`hs_name_en_level` before treating a name as an exact HS10 translation. The typed HTML views and `v_sources` expose
+`source_url` for HTML-only items as well as files.
+
 ## Aggregation rules
 
 **Do not sum all rows by year.** The same period may be reported in several editions, on multiple sheets and in detail
