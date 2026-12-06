@@ -1,18 +1,18 @@
 {
   "snapshot_version": 1,
-  "created_at": "2026-12-03T15:45:02.025456+00:00",
+  "created_at": "2026-12-06T14:40:12.476632+00:00",
   "source_database": {
     "name": "arm_customs_stats.duckdb",
     "duckdb_version": "v1.5.6",
-    "size_bytes": 679227392,
-    "sha256": "e267de969e23c49f892b0bff3cd3713564b5134b404b16928a98cf532289cb7e"
+    "size_bytes": 678703104,
+    "sha256": "cd7e007888b0d8027f4e3793c44d39f40f7373767b159e60d922875485627753"
   },
   "database": {
     "path": "arm_customs_stats.duckdb.zst",
     "format": "zstd",
     "level": 22,
-    "size_bytes": 97718761,
-    "sha256": "7605e24737813710cc866cd9bb31ccb2add087dfb03cf76c8ad49f33e15145b7"
+    "size_bytes": 97258795,
+    "sha256": "b496c0e4ef9983772791163c41bde7b0187e0e7c219b425256bdae4058eb8a2e"
   },
   "zstandard_library": "0.25.0",
   "parquet_compression": "ZSTD",
@@ -50,12 +50,12 @@
       ],
       "conversions": [],
       "fingerprint": {
-        "rows": 64,
-        "sum_hash": "614423956509364897422",
-        "xor_hash": "13033692803376518962"
+        "rows": 70,
+        "sum_hash": "665016453954629318579",
+        "xor_hash": "175386491420448515"
       },
-      "size_bytes": 1836,
-      "sha256": "c690f934432ef04a96929cf1185c1dcbbec1e24c73e7609f14f4b9a8e2b9b502"
+      "size_bytes": 1852,
+      "sha256": "1c55811f1f9886f6da197c122a82e6efaff196eec9bb28dca3be39c873fcd417"
     },
     {
       "name": "dim_context",
@@ -82,12 +82,12 @@
       ],
       "conversions": [],
       "fingerprint": {
-        "rows": 188193,
-        "sum_hash": "1733766302130736151803728",
-        "xor_hash": "9325368390458242748"
+        "rows": 187730,
+        "sum_hash": "1728568714402426257298627",
+        "xor_hash": "9145698764720653643"
       },
-      "size_bytes": 9624077,
-      "sha256": "b4a891f4d6ff870b3ad3183e063fc333ae88b36525512c824b11d1775b8a3112"
+      "size_bytes": 9671856,
+      "sha256": "b751dff7ffae14d938fb1a1815e1f66edea09bc81e5494cf3a958b5ca2201c7a"
     },
     {
       "name": "dim_context_label",
@@ -110,12 +110,12 @@
       ],
       "conversions": [],
       "fingerprint": {
-        "rows": 784645,
-        "sum_hash": "7243329033666432046912575",
-        "xor_hash": "15813672044402378101"
+        "rows": 783650,
+        "sum_hash": "7233968854845680947225455",
+        "xor_hash": "17212611158878759787"
       },
-      "size_bytes": 4292759,
-      "sha256": "6384119bf0bcdb02e0f6383a31fc708fc920f32a9d8f719230c52ccc2421f484"
+      "size_bytes": 4292017,
+      "sha256": "5d1d69e53f8a7727987df4d5dd835a6667483d639b8ec64e04784a721e1d2855"
     },
     {
       "name": "dim_country",
@@ -226,12 +226,12 @@
       ],
       "conversions": [],
       "fingerprint": {
-        "rows": 12526,
-        "sum_hash": "115883755033134454777627",
-        "xor_hash": "323528241778487203"
+        "rows": 15365,
+        "sum_hash": "142898158706246396168712",
+        "xor_hash": "3684348812703296464"
       },
-      "size_bytes": 152062,
-      "sha256": "30e113a41bee95c475ce308d8c0190e44cfe90be5fc876622c4146e4ca3163b7"
+      "size_bytes": 295828,
+      "sha256": "c0992d270f9af882427fe9433eadd231630ae691674c374a0bdc96683425bc98"
     },
     {
       "name": "dim_hs_section",
@@ -263,11 +263,11 @@
       "conversions": [],
       "fingerprint": {
         "rows": 21,
-        "sum_hash": "179408182150797796265",
-        "xor_hash": "13266179340092831105"
+        "sum_hash": "170122309548766574309",
+        "xor_hash": "4572441991259907781"
       },
-      "size_bytes": 4159,
-      "sha256": "f5e514a8ad528cae2e3ce4aedfb7b355fb3c121e4c945598007dc4a2f645bd51"
+      "size_bytes": 4218,
+      "sha256": "082416a6780452ba38617dcc7ee34541b36ec842cb3368e90385a5333ad3d00a"
     },
     {
       "name": "dim_label",
@@ -302,12 +302,12 @@
       ],
       "conversions": [],
       "fingerprint": {
-        "rows": 84296,
-        "sum_hash": "775033393733133002438978",
-        "xor_hash": "4709648413792507130"
+        "rows": 84467,
+        "sum_hash": "776337304223085623097854",
+        "xor_hash": "4202130826602977366"
       },
-      "size_bytes": 5512565,
-      "sha256": "4d46b18e597aa4eeaac4d27a10eace302391423afa6887f479f563222490d04c"
+      "size_bytes": 5545555,
+      "sha256": "a9fb28bf179407bca7c6cb8bdff675fde1c5eb2e763cf002f352d87baa68565a"
     },
     {
       "name": "inspection_stat",
@@ -342,12 +342,12 @@
       ],
       "conversions": [],
       "fingerprint": {
-        "rows": 34,
-        "sum_hash": "330714684946985150848",
-        "xor_hash": "1269909330864659570"
+        "rows": 35,
+        "sum_hash": "344242409839013715250",
+        "xor_hash": "13107639925911859168"
       },
-      "size_bytes": 1404,
-      "sha256": "d540932fd9d30b5caf944c1321732b04f56693b3d5984e7bde17d51ba33d42aa"
+      "size_bytes": 1410,
+      "sha256": "b900ddeefc653d496b367b2ad96d7e4cc271a682425c600ffe5e8a33a0834642"
     },
     {
       "name": "meta_document_text",
@@ -371,11 +371,11 @@
       "conversions": [],
       "fingerprint": {
         "rows": 616,
-        "sum_hash": "5277813139570158546275",
-        "xor_hash": "15894225215729033319"
+        "sum_hash": "5803899412970938960550",
+        "xor_hash": "16039795376013664402"
       },
-      "size_bytes": 686922,
-      "sha256": "847162a1525866fc2b22e415b602a31b2fef6ba440c1771483cf85536b0fa996"
+      "size_bytes": 689749,
+      "sha256": "1e55c6d7b1863a9c2056f7215628bb5af887aebc2c5a896963e3437efb7b8b21"
     },
     {
       "name": "meta_file",
@@ -487,11 +487,11 @@
       "conversions": [],
       "fingerprint": {
         "rows": 809,
-        "sum_hash": "7498604729077031740214",
-        "xor_hash": "8603667248140011902"
+        "sum_hash": "7485604416900261824825",
+        "xor_hash": "17483598469376526415"
       },
-      "size_bytes": 29735,
-      "sha256": "fdfd526aa7a95225cbeb68659e0bea751485e3e793695e0ff1d456eb36546066"
+      "size_bytes": 30326,
+      "sha256": "7ee52eb4e03b338b4fda16be1e1686dafeff11f44cb48e79b8c78ce15ec98bf1"
     },
     {
       "name": "meta_item_file",
@@ -682,12 +682,12 @@
       ],
       "conversions": [],
       "fingerprint": {
-        "rows": 1799,
-        "sum_hash": "16303878872790247131854",
-        "xor_hash": "12010917013472564956"
+        "rows": 1817,
+        "sum_hash": "16576953184587889130997",
+        "xor_hash": "6473002804995733405"
       },
-      "size_bytes": 22565,
-      "sha256": "197a52cce19c4083a5042146eccb2c152cb8f8232851c6c040d2e75c0d7db907"
+      "size_bytes": 22681,
+      "sha256": "d23236a20a1650d2ef0b9fee0a6fd89ac8b0efa1805c68a1cb01a23eac86bda3"
     },
     {
       "name": "meta_type",
@@ -790,12 +790,224 @@
       ],
       "conversions": [],
       "fingerprint": {
-        "rows": 3588979,
-        "sum_hash": "33101968782093351040883002",
-        "xor_hash": "112053415459376056"
+        "rows": 3532397,
+        "sum_hash": "32580404415758178542100818",
+        "xor_hash": "11865021250595844540"
       },
-      "size_bytes": 31674752,
-      "sha256": "e9c602b2ff427434ef70dbd6cc7990e407569d7680ec207ced0c83d01944c3a0"
+      "size_bytes": 33036130,
+      "sha256": "f79b14c955b76475b7c2c786982b79c2abca84325488bf9866ebf66174fa1c93"
+    },
+    {
+      "name": "qc_attribute_coverage",
+      "kind": "table",
+      "path": "parquet/tables/qc_attribute_coverage.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "type_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "observations",
+          "type": "BIGINT"
+        },
+        {
+          "name": "null_year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "null_flow",
+          "type": "BIGINT"
+        },
+        {
+          "name": "null_measure",
+          "type": "BIGINT"
+        },
+        {
+          "name": "null_unit",
+          "type": "BIGINT"
+        },
+        {
+          "name": "null_hs_code",
+          "type": "BIGINT"
+        },
+        {
+          "name": "null_year_pct",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "null_flow_pct",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "null_measure_pct",
+          "type": "DOUBLE"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 12,
+        "sum_hash": "119763490881508511565",
+        "xor_hash": "6925714798483990233"
+      },
+      "size_bytes": 1871,
+      "sha256": "97e097d4048a3aef8f5838c75b1eb8e34ce3ef54eab1a0a3dee62deda41fc4a3"
+    },
+    {
+      "name": "qc_bilingual_comparison",
+      "kind": "table",
+      "path": "parquet/tables/qc_bilingual_comparison.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "hy_file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ru_file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "raw_cells_hy",
+          "type": "BIGINT"
+        },
+        {
+          "name": "raw_cells_ru",
+          "type": "BIGINT"
+        },
+        {
+          "name": "raw_sum_hy",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "raw_sum_ru",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "obs_count_hy",
+          "type": "BIGINT"
+        },
+        {
+          "name": "obs_count_ru",
+          "type": "BIGINT"
+        },
+        {
+          "name": "obs_sum_hy",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "obs_sum_ru",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "source_matches",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "observations_match",
+          "type": "BOOLEAN"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 13,
+        "sum_hash": "119723308955491279566",
+        "xor_hash": "3309917553755966798"
+      },
+      "size_bytes": 2926,
+      "sha256": "94f25100040dd11ee34217dd56387447d129f0ddcb79771fe4202e46fe07419b"
+    },
+    {
+      "name": "qc_country_column_context",
+      "kind": "table",
+      "path": "parquet/tables/qc_country_column_context.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "observation_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "type_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "col_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "column_context",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "country_in_column",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 0,
+        "sum_hash": null,
+        "xor_hash": null
+      },
+      "size_bytes": 284,
+      "sha256": "960f776c385d3225601218f1a06f544d79e33698bfa4df91adf36810de642bd3"
+    },
+    {
+      "name": "qc_declaration_sum",
+      "kind": "table",
+      "path": "parquet/tables/qc_declaration_sum.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "quarter",
+          "type": "INTEGER"
+        },
+        {
+          "name": "n_methods",
+          "type": "BIGINT"
+        },
+        {
+          "name": "total_pct",
+          "type": "DOUBLE"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 0,
+        "sum_hash": null,
+        "xor_hash": null
+      },
+      "size_bytes": 179,
+      "sha256": "51af188641e0cfcc56c5111b2afd9a49b27c4de304ac08cc0cdd7e42aaacb707"
     },
     {
       "name": "qc_duplicate_inspection_period",
@@ -832,6 +1044,410 @@
       },
       "size_bytes": 700,
       "sha256": "eb8d07e5a757c9edac0c7900ad09116bfa54631ac484fb75b1d6809c36b50213"
+    },
+    {
+      "name": "qc_granularity_outlier",
+      "kind": "table",
+      "path": "parquet/tables/qc_granularity_outlier.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "type_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "publication_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "title_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "observations",
+          "type": "BIGINT"
+        },
+        {
+          "name": "median_observations",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "ratio_to_median",
+          "type": "DOUBLE"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 1,
+        "sum_hash": "354169035309037551",
+        "xor_hash": "354169035309037551"
+      },
+      "size_bytes": 1454,
+      "sha256": "b057ddf1f5c21cea877f970aaa9afc736ca6446f596598bb81c73df88e980699"
+    },
+    {
+      "name": "qc_hs_code_shape",
+      "kind": "table",
+      "path": "parquet/tables/qc_hs_code_shape.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "hs_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "digits",
+          "type": "BIGINT"
+        },
+        {
+          "name": "observations",
+          "type": "BIGINT"
+        },
+        {
+          "name": "items",
+          "type": "BIGINT"
+        },
+        {
+          "name": "type_id",
+          "type": "INTEGER"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 2,
+        "sum_hash": "32552176967240643157",
+        "xor_hash": "3728785200877391173"
+      },
+      "size_bytes": 795,
+      "sha256": "7ab799bb17a26f4d5a0afc7ed809ef0e71385cb3b9ede52080b8928cb088122d"
+    },
+    {
+      "name": "qc_hs_name_gap",
+      "kind": "table",
+      "path": "parquet/tables/qc_hs_name_gap.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "hs_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "observations",
+          "type": "BIGINT"
+        },
+        {
+          "name": "items",
+          "type": "BIGINT"
+        },
+        {
+          "name": "code_level",
+          "type": "INTEGER"
+        },
+        {
+          "name": "name_hy_level",
+          "type": "INTEGER"
+        },
+        {
+          "name": "name_ru_level",
+          "type": "INTEGER"
+        },
+        {
+          "name": "name_en_level",
+          "type": "INTEGER"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 2,
+        "sum_hash": "13275544938276067395",
+        "xor_hash": "12048195185925809979"
+      },
+      "size_bytes": 904,
+      "sha256": "f35b8377380c280d984146ffd75a8abc697c1a662abc97d449432f347e105f2d"
+    },
+    {
+      "name": "qc_hs_reference_gap",
+      "kind": "table",
+      "path": "parquet/tables/qc_hs_reference_gap.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "hs_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "observations",
+          "type": "BIGINT"
+        },
+        {
+          "name": "items",
+          "type": "BIGINT"
+        },
+        {
+          "name": "type_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "example_item_id",
+          "type": "INTEGER"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 4,
+        "sum_hash": "47364632517503162392",
+        "xor_hash": "10495932297206978686"
+      },
+      "size_bytes": 822,
+      "sha256": "2938c64630473818cbbe51b70bbb4375cc6f6da802d106a82be9853e2537ebfa"
+    },
+    {
+      "name": "qc_html_invalid_value",
+      "kind": "table",
+      "path": "parquet/tables/qc_html_invalid_value.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "dataset",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "source_row",
+          "type": "INTEGER"
+        },
+        {
+          "name": "field",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "value_number",
+          "type": "DOUBLE"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 0,
+        "sum_hash": null,
+        "xor_hash": null
+      },
+      "size_bytes": 184,
+      "sha256": "7d11c819d987bcaa241d4b7d7b8635ce8470a57b0da2f10ead7b4068ccec4384"
+    },
+    {
+      "name": "qc_html_row",
+      "kind": "table",
+      "path": "parquet/tables/qc_html_row.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "type_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "source_row",
+          "type": "INTEGER"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "quarter",
+          "type": "INTEGER"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "reason",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "raw_values",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 140,
+        "sum_hash": "1156258102453418116755",
+        "xor_hash": "4181241657669229593"
+      },
+      "size_bytes": 3664,
+      "sha256": "b6fafafd0c89dc9acf69491f00d1da9ea1e23abe22656ca31aee19a491200061"
+    },
+    {
+      "name": "qc_html_value_mismatch",
+      "kind": "table",
+      "path": "parquet/tables/qc_html_value_mismatch.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "dataset",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "source_row",
+          "type": "INTEGER"
+        },
+        {
+          "name": "value_number",
+          "type": "DOUBLE"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 0,
+        "sum_hash": null,
+        "xor_hash": null
+      },
+      "size_bytes": 167,
+      "sha256": "f44b08101c2fcb90e8b73a9fa97c15eff603df1456af9c13f67f89826f70a44e"
+    },
+    {
+      "name": "qc_identifier_observation",
+      "kind": "table",
+      "path": "parquet/tables/qc_identifier_observation.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "observation_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "type_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "col_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "value_number",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "row_context",
+          "type": "VARCHAR"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 0,
+        "sum_hash": null,
+        "xor_hash": null
+      },
+      "size_bytes": 274,
+      "sha256": "1c3da595c3e2e03b6cc252247691fae806dfb13276204aeb5f722c2bd3a79b58"
+    },
+    {
+      "name": "qc_inferred_year_outside_publication",
+      "kind": "table",
+      "path": "parquet/tables/qc_inferred_year_outside_publication.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "observation_id",
+          "type": "BIGINT"
+        },
+        {
+          "name": "item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "publication_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "sheet_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "col_num",
+          "type": "INTEGER"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 0,
+        "sum_hash": null,
+        "xor_hash": null
+      },
+      "size_bytes": 254,
+      "sha256": "1a27c595ddd142e899e3bd824ff6c1d4313306197bd21bce28db556bce60fcd9"
+    },
+    {
+      "name": "qc_monthly_source_gap",
+      "kind": "table",
+      "path": "parquet/tables/qc_monthly_source_gap.parquet",
+      "compression": "ZSTD",
+      "columns": [
+        {
+          "name": "type_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "publication_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "month_num",
+          "type": "BIGINT"
+        }
+      ],
+      "conversions": [],
+      "fingerprint": {
+        "rows": 4,
+        "sum_hash": "31943884625071544351",
+        "xor_hash": "4936352708489922769"
+      },
+      "size_bytes": 512,
+      "sha256": "246b36c9fcf83959245f6d950f3ec2f005fc61417bc79e2ee662be0c3224fade"
     },
     {
       "name": "qc_observation_without_context",
@@ -916,12 +1532,12 @@
         }
       ],
       "fingerprint": {
-        "rows": 7,
-        "sum_hash": "50029553579028681408",
-        "xor_hash": "7259409410694259514"
+        "rows": 23,
+        "sum_hash": "189244760160238389359",
+        "xor_hash": "3545703895734487635"
       },
-      "size_bytes": 723,
-      "sha256": "06d1249d87671e03776be03b976d4198cf487cc6717fe558a14ab84b9157c9a4"
+      "size_bytes": 1057,
+      "sha256": "aa728041216603064e6b7cdfeb1e00272325bc6e18aabe5480a85a56697a61a6"
     },
     {
       "name": "qc_untranslated_label",
@@ -1005,11 +1621,11 @@
       "conversions": [],
       "fingerprint": {
         "rows": 422,
-        "sum_hash": "3883166344989520892539",
-        "xor_hash": "7279101557188524763"
+        "sum_hash": "3866578458908599378311",
+        "xor_hash": "4009815043921875333"
       },
-      "size_bytes": 5980,
-      "sha256": "3f3a352223f44c0dbec5236fb02e2a6f61ba1e1b882eb7c4fb1d3c25f001df0a"
+      "size_bytes": 5993,
+      "sha256": "92f2731c019f07a5bab8529569f6d3e44b8969f181064897ba7f17896854fcd1"
     },
     {
       "name": "raw_table_cell",
@@ -1064,12 +1680,12 @@
       ],
       "conversions": [],
       "fingerprint": {
-        "rows": 6980123,
-        "sum_hash": "64381104569470078608394123",
-        "xor_hash": "17443590525058443405"
+        "rows": 6980522,
+        "sum_hash": "64384742174234977332910232",
+        "xor_hash": "393409196428230870"
       },
-      "size_bytes": 45146683,
-      "sha256": "e49071659ba4da3625e5d350739745074bbf163b8e4e5228a95e292b75713144"
+      "size_bytes": 44773968,
+      "sha256": "5b02b46ae67a549e024065943a1fd640ee86c11441afcb7819e1071e6afc264a"
     },
     {
       "name": "trade_facilitation_note",
@@ -1104,12 +1720,12 @@
       ],
       "conversions": [],
       "fingerprint": {
-        "rows": 69,
-        "sum_hash": "615884029865259092746",
-        "xor_hash": "7867655651247557342"
+        "rows": 70,
+        "sum_hash": "626570829440740634351",
+        "xor_hash": "17969543617247439163"
       },
-      "size_bytes": 5045,
-      "sha256": "70f4d3432f2fbafa4e3914a0e621f9d13d6d74777caed50382a150c20ecabf6d"
+      "size_bytes": 5039,
+      "sha256": "a7169c8977e5e6bd98239f1176975036cd7ae605891abd8d591a86e478479fba"
     },
     {
       "name": "v_declaration_method_share",
@@ -1146,6 +1762,10 @@
           "type": "INTEGER"
         },
         {
+          "name": "source_url",
+          "type": "VARCHAR"
+        },
+        {
           "name": "method_hy",
           "type": "VARCHAR"
         },
@@ -1160,12 +1780,12 @@
       ],
       "conversions": [],
       "fingerprint": {
-        "rows": 64,
-        "sum_hash": "636622687778422029364",
-        "xor_hash": "9643648623482197346"
+        "rows": 70,
+        "sum_hash": "591681161122352200881",
+        "xor_hash": "6010635578671037711"
       },
-      "size_bytes": 3500,
-      "sha256": "ad783346f198d8d287ee2a3f31048302f911caf3f5f4f1b95f2d3a158d7d68f8"
+      "size_bytes": 3953,
+      "sha256": "fb20d34b76604495290de99331d4008780115a4a056271424fcc71ae707a0653"
     },
     {
       "name": "v_inspection_stat",
@@ -1200,16 +1820,20 @@
         {
           "name": "publication_year",
           "type": "INTEGER"
+        },
+        {
+          "name": "source_url",
+          "type": "VARCHAR"
         }
       ],
       "conversions": [],
       "fingerprint": {
-        "rows": 34,
-        "sum_hash": "313739433490928957433",
-        "xor_hash": "11395748128768046809"
+        "rows": 35,
+        "sum_hash": "326738601727998835982",
+        "xor_hash": "8893201228336508890"
       },
-      "size_bytes": 1613,
-      "sha256": "34bbed99a901b135f2fdc8d381409b03425bf0bd1df86418c4a42fcf57c81e9d"
+      "size_bytes": 2015,
+      "sha256": "d9e065ae2386b0284c3b7ddb495855f9f4f7dc28f69cda4aeb2502963be2b24c"
     },
     {
       "name": "v_label_translation_coverage",
@@ -1257,11 +1881,11 @@
       "conversions": [],
       "fingerprint": {
         "rows": 1,
-        "sum_hash": "14647183181696959613",
-        "xor_hash": "14647183181696959613"
+        "sum_hash": "2946774881727843564",
+        "xor_hash": "2946774881727843564"
       },
       "size_bytes": 1348,
-      "sha256": "85d69adf8ec2aadddb11fcadc00cc1e31e3bde78da99445dafd6a722af00461c"
+      "sha256": "059d256890f235acd0c051187e9477e71d0e45184b19cdce746465f37b0845b5"
     },
     {
       "name": "v_observation",
@@ -1314,6 +1938,10 @@
           "type": "VARCHAR"
         },
         {
+          "name": "file_lang",
+          "type": "VARCHAR"
+        },
+        {
           "name": "year",
           "type": "INTEGER"
         },
@@ -1342,6 +1970,10 @@
           "type": "VARCHAR"
         },
         {
+          "name": "hs_code_level",
+          "type": "INTEGER"
+        },
+        {
           "name": "hs_name_hy",
           "type": "VARCHAR"
         },
@@ -1352,6 +1984,18 @@
         {
           "name": "hs_name_en",
           "type": "VARCHAR"
+        },
+        {
+          "name": "hs_name_hy_level",
+          "type": "INTEGER"
+        },
+        {
+          "name": "hs_name_ru_level",
+          "type": "INTEGER"
+        },
+        {
+          "name": "hs_name_en_level",
+          "type": "INTEGER"
         },
         {
           "name": "sheet_name",
@@ -1404,12 +2048,12 @@
       ],
       "conversions": [],
       "fingerprint": {
-        "rows": 3588979,
-        "sum_hash": "33104288070787943135351900",
-        "xor_hash": "13513401125283377058"
+        "rows": 3532397,
+        "sum_hash": "32580501137437941757316072",
+        "xor_hash": "17089431954239576392"
       },
-      "size_bytes": 60415279,
-      "sha256": "3ccea407bd7c153d3837a3bc9e07c98cd3859a5eb90688ab722a7ac86af5f1bf"
+      "size_bytes": 67934788,
+      "sha256": "095aa8e191acce8c617fa35d93c6672c39467521ceb70ab3dc466bd86938a459"
     },
     {
       "name": "v_sources",
@@ -1493,20 +2137,20 @@
       "conversions": [],
       "fingerprint": {
         "rows": 822,
-        "sum_hash": "7454939915545272195178",
-        "xor_hash": "6981935168185484034"
+        "sum_hash": "7408704775228997084001",
+        "xor_hash": "15049764605727512087"
       },
-      "size_bytes": 73290,
-      "sha256": "f31b46bf715f158235786d46e578e219388861d4bc96f4cf12403a3dd2f5950f"
+      "size_bytes": 73903,
+      "sha256": "ab102791ea066042c6ea56fd1b87717dbd35f73d55a38eba888d0acd302d9930"
     }
   ],
-  "total_parquet_bytes": 157766658,
+  "total_parquet_bytes": 166518337,
   "validation": {
     "parquet": "schema, row count and order-independent row-hash fingerprint matched after documented portability casts",
     "core_rows": {
       "meta_file": 798,
-      "raw_table_cell": 6980123,
-      "observation": 3588979
+      "raw_table_cell": 6980522,
+      "observation": 3532397
     },
     "duckdb_roundtrip": "decompressed SHA-256 matched and DuckDB opened the restored database"
   }
